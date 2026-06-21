@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raio-X de Sustentação da Líder™ | Método DER™</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --preto: #0D0A0B;
+    --bordo: #6B1A2A;
+    --offwhite: #F7F4F0;
+    --creme: #EDE8E1;
+    --dourado: #C8A96A;
+    --dourado-light: #D4BA85;
+    --cinza: #6B6560;
+    --cinza-claro: #B8B2AA;
+    --erro: #c0392b;
+    --ff-serif: 'Cormorant Garamond', Georgia, serif;
+    --ff-sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--preto);
+    color: var(--offwhite);
+    font-family: var(--ff-sans);
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── UTILITÁRIOS ── */
+  .hidden { display: none !important; }
+
+  /* ══ INTRO ══ */
+  #screen-intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    position: relative;
+    text-align: center;
+  }
+
+  .border-frame {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(200,169,106,0.18);
+    pointer-events: none;
+  }
+  .border-frame::before, .border-frame::after {
+    content: '';
+    position: absolute;
+    width: 32px; height: 32px;
+    border-color: var(--dourado);
+    border-style: solid;
+  }
+  .border-frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .border-frame::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+  .tag-metodo {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 40px;
+  }
+
+  .intro-eyebrow {
+    font-family: var(--ff-serif);
+    font-size: clamp(11px,1.4vw,13px);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    color: var(--cinza-claro);
+    margin-bottom: 20px;
+  }
+
+  .intro-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(36px,6vw,72px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--offwhite);
+    margin-bottom: 10px;
+  }
+  .intro-title em { font-style: italic; color: var(--dourado-light); }
+
+  .trademark {
+    font-family: var(--ff-serif);
+    font-size: clamp(10px,1.2vw,12px);
+    letter-spacing: 0.22em;
+    color: var(--cinza-claro);
+    margin-bottom: 48px;
+    text-transform: uppercase;
+  }
+
+  .divider-gold {
+    width: 48px;
+    height: 1px;
+    background: var(--dourado);
+    margin: 0 auto 40px;
+  }
+
+  .intro-body {
+    max-width: 520px;
+    font-size: clamp(14px,1.5vw,15px);
+    font-weight: 300;
+    color: rgba(247,244,240,0.7);
+    line-height: 1.85;
+    margin-bottom: 56px;
+  }
+  .intro-body strong { color: var(--offwhite); font-weight: 400; }
+
+  .btn-primary {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--dourado);
+    color: var(--dourado);
+    font-family: var(--ff-sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dourado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: 0;
+  }
+  .btn-primary:hover::before { transform: scaleX(1); }
+  .btn-primary:hover { color: var(--preto); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .intro-nota {
+    margin-top: 32px;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--cinza);
+  }
+
+  /* ══ QUIZ ══ */
+  #screen-quiz {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+  }
+
+  .quiz-header {
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(200,169,106,0.12);
+  }
+
+  .quiz-logo {
+    font-family: var(--ff-serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--dourado);
+  }
+
+  .progress-wrap { display: flex; align-items: center; gap: 16px; }
+
+  .progress-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--cinza);
+    text-transform: uppercase;
+  }
+
+  .progress-bar-outer { width: 160px; height: 1px; background: rgba(200,169,106,0.18); }
+  .progress-bar-inner { height: 1px; background: var(--dourado); transition: width 0.5s ease; width: 0%; }
+
+  .quiz-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+  }
+
+  .question-card { width: 100%; max-width: 660px; }
+
+  .q-dimension {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .q-dimension::after { content: ''; flex: 1; height: 1px; background: rgba(200,169,106,0.2); }
+
+  .q-number {
+    font-family: var(--ff-serif);
+    font-size: 11px;
+    font-style: italic;
+    color: var(--cinza);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .q-text {
+    font-family: var(--ff-serif);
+    font-size: clamp(22px,3.5vw,34px);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--offwhite);
+    margin-bottom: 40px;
+  }
+  .q-text em { font-style: italic; color: var(--dourado-light); }
+
+  /* Escala especial para P13 */
+  .options-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt-btn {
+    background: transparent;
+    border: 1px solid rgba(247,244,240,0.12);
+    color: rgba(247,244,240,0.65);
+    font-family: var(--ff-sans);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    padding: 16px 24px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .opt-indicator {
+    width: 20px; height: 20px;
+    border: 1px solid rgba(200,169,106,0.3);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: transparent;
+    transition: all 0.25s ease;
+  }
+
+  .opt-btn:hover { border-color: rgba(200,169,106,0.45); color: var(--offwhite); background: rgba(200,169,106,0.04); }
+  .opt-btn:hover .opt-indicator { border-color: var(--dourado); color: var(--dourado); }
+  .opt-btn.selected { border-color: var(--dourado); color: var(--offwhite); background: rgba(200,169,106,0.08); }
+  .opt-btn.selected .opt-indicator { background: var(--dourado); border-color: var(--dourado); color: var(--preto); }
+
+  .quiz-nav {
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(200,169,106,0.12);
+  }
+
+  .btn-back {
+    background: transparent;
+    border: none;
+    color: var(--cinza);
+    font-family: var(--ff-sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 10px 0;
+    transition: color 0.25s;
+  }
+  .btn-back:hover { color: var(--offwhite); }
+
+  .btn-next {
+    background: transparent;
+    border: 1px solid var(--dourado);
+    color: var(--dourado);
+    font-family: var(--ff-sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .btn-next.active { opacity: 1; pointer-events: auto; }
+  .btn-next.active:hover { background: var(--dourado); color: var(--preto); }
+
+  /* ══ CADASTRO ══ */
+  #screen-cadastro {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .cadastro-card {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .cadastro-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 24px;
+  }
+
+  .cadastro-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(26px,4vw,40px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--offwhite);
+    margin-bottom: 12px;
+  }
+  .cadastro-title em { font-style: italic; color: var(--dourado-light); }
+
+  .cadastro-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(247,244,240,0.55);
+    margin-bottom: 48px;
+    line-height: 1.75;
+  }
+
+  .form-field {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--cinza-claro);
+    margin-bottom: 8px;
+  }
+
+  .form-field input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(247,244,240,0.15);
+    color: var(--offwhite);
+    font-family: var(--ff-sans);
+    font-size: 14px;
+    font-weight: 300;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.25s;
+  }
+  .form-field input::placeholder { color: rgba(247,244,240,0.25); }
+  .form-field input:focus { border-color: rgba(200,169,106,0.5); }
+  .form-field input.field-erro { border-color: var(--erro); }
+
+  .consentimento-wrap {
+    margin: 28px 0 36px;
+    text-align: left;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .consentimento-wrap input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(200,169,106,0.4);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .consentimento-wrap input[type="checkbox"]:checked {
+    background: var(--dourado);
+    border-color: var(--dourado);
+  }
+  .consentimento-wrap input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 11px;
+    color: var(--preto);
+  }
+  .consentimento-wrap input[type="checkbox"].field-erro { border-color: var(--erro); }
+
+  .consentimento-wrap p {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(247,244,240,0.5);
+    line-height: 1.7;
+  }
+
+  .erro-msg {
+    font-size: 11px;
+    color: var(--erro);
+    margin-top: 16px;
+    letter-spacing: 0.04em;
+    display: none;
+  }
+
+  /* ══ LOADING ══ */
+  #screen-loading {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .loading-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(20px,3vw,28px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--offwhite);
+  }
+
+  .loading-bar-outer { width: 240px; height: 1px; background: rgba(200,169,106,0.18); position: relative; overflow: hidden; }
+  .loading-bar-inner {
+    position: absolute;
+    left: -100%; top: 0;
+    width: 100%; height: 100%;
+    background: var(--dourado);
+    animation: loading-slide 1.8s ease-in-out infinite;
+  }
+  @keyframes loading-slide { 0% { left: -100%; } 100% { left: 100%; } }
+
+  .loading-sub {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--cinza);
+  }
+
+  /* ══ RESULTADO ══ */
+  #screen-result {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  .result-hero {
+    padding: 80px 48px 60px;
+    text-align: center;
+    border-bottom: 1px solid rgba(200,169,106,0.12);
+  }
+
+  .result-tipo-label {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 20px;
+  }
+
+  .result-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(40px,7vw,80px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--offwhite);
+    margin-bottom: 20px;
+  }
+  .result-title em { font-style: italic; color: var(--dourado); }
+
+  .result-subtitle {
+    font-family: var(--ff-serif);
+    font-size: clamp(14px,1.8vw,17px);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(247,244,240,0.6);
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .result-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 48px;
+  }
+
+  .result-leitura {
+    font-family: var(--ff-serif);
+    font-size: clamp(18px,2.2vw,22px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(247,244,240,0.9);
+    margin-bottom: 64px;
+    border-left: 1px solid var(--dourado);
+    padding-left: 32px;
+  }
+
+  .result-section { margin-bottom: 52px; }
+
+  .result-section-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .result-section-label::after { content: ''; flex: 1; height: 1px; background: rgba(200,169,106,0.2); }
+
+  .result-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .result-list li {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(247,244,240,0.75);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.65;
+  }
+  .result-list li::before { content: '—'; position: absolute; left: 0; color: var(--dourado); font-size: 11px; }
+
+  .result-cta {
+    background: rgba(200,169,106,0.05);
+    border: 1px solid rgba(200,169,106,0.2);
+    padding: 52px 48px;
+    text-align: center;
+    margin-top: 72px;
+  }
+
+  .cta-label { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dourado); margin-bottom: 24px; }
+
+  .cta-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(22px,3vw,30px);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--offwhite);
+    margin-bottom: 16px;
+  }
+
+  .cta-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(247,244,240,0.6);
+    max-width: 440px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+  }
+
+  .cta-conexao {
+    font-family: var(--ff-serif);
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(200,169,106,0.75);
+    max-width: 440px;
+    margin: 0 auto 32px;
+    line-height: 1.75;
+    border-left: 1px solid rgba(200,169,106,0.3);
+    padding-left: 16px;
+    text-align: left;
+  }
+
+  .btn-wpp {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--dourado);
+    color: var(--dourado);
+    font-family: var(--ff-sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    margin-bottom: 16px;
+  }
+  .btn-wpp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dourado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: 0;
+  }
+  .btn-wpp:hover::before { transform: scaleX(1); }
+  .btn-wpp:hover { color: var(--preto); }
+  .btn-wpp span { position: relative; z-index: 1; }
+
+  .btn-pdf {
+    display: block;
+    background: transparent;
+    border: none;
+    color: var(--cinza-claro);
+    font-family: var(--ff-sans);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-color: rgba(184,178,170,0.3);
+    cursor: pointer;
+    margin: 20px auto 0;
+    transition: color 0.25s;
+    padding: 0;
+  }
+  .btn-pdf:hover { color: var(--offwhite); }
+
+  .score-bar-wrap {
+    max-width: 480px;
+    margin: 0 auto 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .score-dim { display: flex; align-items: center; gap: 16px; }
+  .score-dim-label { font-size: 10px; letter-spacing: 0.2em; color: var(--cinza-claro); text-transform: uppercase; width: 80px; flex-shrink: 0; }
+  .score-track { flex: 1; height: 2px; background: rgba(200,169,106,0.15); position: relative; }
+  .score-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--dourado); transition: width 1.2s ease 0.4s; }
+  .score-pct { font-size: 11px; color: var(--dourado); width: 36px; text-align: right; }
+
+  .result-footer {
+    padding: 40px 48px;
+    border-top: 1px solid rgba(200,169,106,0.12);
+    text-align: center;
+  }
+  .footer-logo { font-family: var(--ff-serif); font-size: 13px; font-style: italic; color: var(--dourado); }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 600px) {
+    .quiz-header, .quiz-nav { padding: 20px; }
+    .quiz-body { padding: 36px 20px; }
+    .progress-bar-outer { width: 80px; }
+    .result-hero { padding: 60px 24px 48px; }
+    .result-content { padding: 48px 24px; }
+    .result-cta { padding: 40px 24px; }
+    .result-footer { padding: 28px 24px; }
+    .border-frame { inset: 12px; }
+    .cadastro-card { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     INTRO
+══════════════════════════════ -->
+<div id="screen-intro">
+  <div class="border-frame"></div>
+  <div class="tag-metodo">Método DER™ &nbsp;·&nbsp; Avaliação Estratégica</div>
+  <p class="intro-eyebrow">Uma avaliação para líderes que já chegaram longe</p>
+  <h1 class="intro-title">Raio-X de<br><em>Sustentação</em><br>da Líder</h1>
+  <p class="trademark">™</p>
+  <div class="divider-gold"></div>
+  <p class="intro-body">
+    Esta avaliação não mede o seu potencial.<br>
+    Ela mapeia a sua <strong>capacidade de sustentar</strong> o crescimento que você já construiu.<br><br>
+    Você responde. A estrutura fala.<br>
+    O que vem depois é uma devolutiva estratégica — não um diagnóstico.
+  </p>
+  <button class="btn-primary" onclick="startQuiz()">
+    <span>Iniciar avaliação</span>
+  </button>
+  <p class="intro-nota">17 perguntas · 6 a 8 minutos · resultado imediato</p>
+</div>
+
+<!-- ══════════════════════════════
+     QUIZ
+══════════════════════════════ -->
+<div id="screen-quiz">
+  <div class="quiz-header">
+    <span class="quiz-logo">Raio-X de Sustentação™</span>
+    <div class="progress-wrap">
+      <span class="progress-label" id="progress-txt">1 de 17</span>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-body">
+    <div class="question-card">
+      <div class="q-dimension" id="q-dimension">Direção</div>
+      <p class="q-number" id="q-number">Pergunta 01</p>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+  </div>
+
+  <div class="quiz-nav">
+    <button class="btn-back" id="btn-back" onclick="prevQuestion()">← Anterior</button>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Próxima →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     CADASTRO
+══════════════════════════════ -->
+<div id="screen-cadastro">
+  <div class="border-frame"></div>
+  <div class="cadastro-card">
+    <p class="cadastro-eyebrow">Quase lá — seu resultado está pronto</p>
+    <h2 class="cadastro-title">Para onde<br>enviar sua <em>devolutiva</em>?</h2>
+    <p class="cadastro-sub">Preencha os dados abaixo para acessar o resultado completo da sua avaliação.</p>
+
+    <div class="form-field">
+      <label for="campo-nome">Nome completo</label>
+      <input type="text" id="campo-nome" placeholder="Seu nome completo" autocomplete="name">
+    </div>
+    <div class="form-field">
+      <label for="campo-email">E-mail</label>
+      <input type="email" id="campo-email" placeholder="seu@email.com" autocomplete="email">
+    </div>
+    <div class="form-field">
+      <label for="campo-wpp">WhatsApp</label>
+      <input type="tel" id="campo-wpp" placeholder="(00) 00000-0000" autocomplete="tel">
+    </div>
+
+    <div class="consentimento-wrap">
+      <input type="checkbox" id="campo-consent">
+      <p>Autorizo o armazenamento dos meus dados e o contato da equipe de Luana Souza para envio do meu resultado, conteúdos relacionados e informações sobre soluções que possam me ajudar a fortalecer minha estrutura de liderança e crescimento.</p>
+    </div>
+
+    <p class="erro-msg" id="cadastro-erro">Preencha todos os campos e aceite o termo para continuar.</p>
+
+    <button class="btn-primary" onclick="submitCadastro()" style="width:100%;justify-content:center;display:flex;align-items:center;">
+      <span>Ver meu resultado →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     LOADING
+══════════════════════════════ -->
+<div id="screen-loading">
+  <p class="loading-title">Lendo sua estrutura…</p>
+  <div class="loading-bar-outer"><div class="loading-bar-inner"></div></div>
+  <p class="loading-sub">Método DER™</p>
+</div>
+
+<!-- ══════════════════════════════
+     RESULTADO
+══════════════════════════════ -->
+<div id="screen-result">
+  <div class="result-hero">
+    <p class="result-tipo-label">Estrutura identificada</p>
+    <h1 class="result-title" id="r-title"></h1>
+    <p class="result-subtitle" id="r-subtitle"></p>
+  </div>
+
+  <div class="result-content">
+    <div class="score-bar-wrap" id="score-bars"></div>
+    <div class="result-leitura" id="r-leitura"></div>
+
+    <div class="result-section">
+      <p class="result-section-label">Pontos de força</p>
+      <ul class="result-list" id="r-forcas"></ul>
+    </div>
+
+    <div class="result-section">
+      <p class="result-section-label" id="r-atencao-label">Pontos de atenção</p>
+      <ul class="result-list" id="r-atencao"></ul>
+    </div>
+
+    <div class="result-section">
+      <p class="result-section-label">Riscos atuais</p>
+      <ul class="result-list" id="r-riscos"></ul>
+    </div>
+
+    <div class="result-section">
+      <p class="result-section-label">Recomendação estratégica</p>
+      <ul class="result-list" id="r-recomendacao"></ul>
+    </div>
+
+    <div class="result-cta">
+      <p class="cta-label">Próximo passo</p>
+      <h3 class="cta-title" id="cta-title"></h3>
+      <p class="cta-body" id="cta-body"></p>
+      <p class="cta-conexao" id="cta-conexao"></p>
+      <a id="btn-wpp" href="#" class="btn-wpp" target="_blank">
+        <span>Quero consolidar minha estrutura</span>
+      </a>
+      <button class="btn-pdf" onclick="baixarPDF()">↓ Baixar meu resultado em PDF</button>
+    </div>
+  </div>
+
+  <div class="result-footer">
+    <p class="footer-logo">Ana Rosas Santos &nbsp;·&nbsp; Luana Souza &nbsp;·&nbsp; Método DER™</p>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   PERGUNTAS — 17 QUESTÕES REVISADAS
+══════════════════════════════════════════ */
+// ── ESCALAS ──
+const ESCALA_FREQ = [
+  { label: "Nunca",          value: 1 },
+  { label: "Raramente",      value: 2 },
+  { label: "Às vezes",       value: 3 },
+  { label: "Frequentemente", value: 4 },
+  { label: "Sempre",         value: 5 }
+];
+
+const ESCALA_ACORDO = [
+  { label: "Discordo totalmente",      value: 1 },
+  { label: "Discordo",                 value: 2 },
+  { label: "Não tenho certeza",        value: 3 },
+  { label: "Concordo",                 value: 4 },
+  { label: "Concordo totalmente",      value: 5 }
+];
+
+const ESCALA_AUTONOMIA = [
+  { label: "Não funciona sem mim",          value: 1 },
+  { label: "Funciona com muita dificuldade", value: 2 },
+  { label: "Funciona parcialmente",          value: 3 },
+  { label: "Funciona bem",                   value: 4 },
+  { label: "Funciona com autonomia",         value: 5 }
+];
+
+// ── PERGUNTAS — 17 questões com escala alinhada ao tipo de informação medida ──
+const questions = [
+
+  // ── D — DIREÇÃO (5) ──
+  {
+    dim: "D — Direção",
+    // Pergunta de percepção → escala de concordância
+    text: "Tenho clareza sobre qual é a minha principal prioridade de negócio para os próximos 90 dias.",
+    scale: ESCALA_ACORDO,
+    weight: { D: 1 }
+  },
+  {
+    dim: "D — Direção",
+    // Comportamento repetido → frequência
+    text: "Quando surgem muitas demandas ao mesmo tempo, consigo decidir rapidamente o que vem primeiro.",
+    scale: ESCALA_FREQ,
+    weight: { D: 1 }
+  },
+  {
+    dim: "D — Direção",
+    // Percepção → concordância
+    text: "Estou crescendo em direção ao que realmente quero — não apenas respondendo à urgência do dia a dia.",
+    scale: ESCALA_ACORDO,
+    weight: { D: 1 }
+  },
+  {
+    dim: "D — Direção",
+    // Percepção → concordância
+    text: "Minhas decisões estratégicas são guiadas por critérios que eu defini — não pela pressão do momento.",
+    scale: ESCALA_ACORDO,
+    weight: { D: 1 }
+  },
+  {
+    dim: "D — Direção",
+    // Comportamento → frequência
+    text: "Consigo recusar oportunidades que não se alinham à direção que escolhi para o meu negócio.",
+    scale: ESCALA_FREQ,
+    weight: { D: 1 }
+  },
+
+  // ── E — Estrutura (7) ──
+  {
+    dim: "E — Estrutura",
+    // Maturidade estrutural → escala de autonomia
+    text: "Quando fico alguns dias sem trabalhar, meu negócio continua funcionando.",
+    scale: ESCALA_AUTONOMIA,
+    weight: { E: 1 }
+  },
+  {
+    dim: "E — Estrutura",
+    // Comportamento → frequência
+    text: "Delego tarefas sem precisar revisar cada detalhe antes da entrega.",
+    scale: ESCALA_FREQ,
+    weight: { E: 1 }
+  },
+  {
+    dim: "E — Estrutura",
+    // Percepção → concordância
+    text: "Minha rotina possui limites claros que protegem minha energia e minha capacidade de liderança.",
+    scale: ESCALA_ACORDO,
+    weight: { E: 1 }
+  },
+  {
+    dim: "E — Estrutura",
+    // Comportamento → frequência
+    text: "Percebo quando estou assumindo responsabilidades que não são minhas — e consigo recuar.",
+    scale: ESCALA_FREQ,
+    weight: { E: 1 }
+  },
+  {
+    dim: "E — Estrutura",
+    // Maturidade estrutural → autonomia
+    text: "Os processos do meu negócio funcionam quando eu não estou disponível.",
+    scale: ESCALA_AUTONOMIA,
+    weight: { E: 1 }
+  },
+  {
+    dim: "E — Estrutura",
+    // Comportamento → frequência
+    text: "Quando tudo acumula, identifico onde está o gargalo — sem precisar resolver tudo ao mesmo tempo.",
+    scale: ESCALA_FREQ,
+    weight: { E: 1 }
+  },
+  {
+    dim: "E — Estrutura",
+    // Afirmação reversa → concordância (valor invertido no cálculo)
+    text: "Se eu parar por uma semana, meu negócio para junto comigo.",
+    scale: ESCALA_ACORDO,
+    weight: { E: 1 },
+    reverse: true
+  },
+
+  // ── R — Resultado (5) ──
+  {
+    dim: "R — Resultado",
+    // Percepção → concordância
+    text: "O crescimento dos últimos meses foi sustentável — sem custar minha saúde ou minha lucidez.",
+    scale: ESCALA_ACORDO,
+    weight: { R: 1 }
+  },
+  {
+    dim: "R — Resultado",
+    // Percepção → concordância
+    text: "Hoje consigo prever com razoável segurança os resultados financeiros dos próximos 30 dias.",
+    scale: ESCALA_ACORDO,
+    weight: { R: 1 }
+  },
+  {
+    dim: "R — Resultado",
+    // Comportamento → frequência
+    text: "Consigo usufruir dos resultados que construo — sem estar sempre correndo para o próximo objetivo.",
+    scale: ESCALA_FREQ,
+    weight: { R: 1 }
+  },
+  {
+    dim: "R — Resultado",
+    // Afirmação reversa → concordância (valor invertido)
+    text: "O crescimento do meu negócio depende, principalmente, da minha presença constante.",
+    scale: ESCALA_ACORDO,
+    weight: { R: 1 },
+    reverse: true
+  },
+  {
+    dim: "R — Resultado",
+    // Percepção → concordância
+    text: "Estou expandindo com estrutura — não apenas acumulando mais responsabilidades.",
+    scale: ESCALA_ACORDO,
+    weight: { R: 1 }
+  }
+];
+
+/* ══════════════════════════════════════════════════════
+   MOTOR DE PERSONALIZAÇÃO — 3 CAMADAS
+   Camada 1: Estrutura principal (Vidro / Areia / Rocha)
+   Camada 2: Dimensão mais forte + mais fraca
+   Camada 3: Leitura, forças, atenção, riscos e rec.
+        completamente personalizados por perfil
+══════════════════════════════════════════════════════ */
+
+// ── helpers de label ──────────────────────────────────
+function nivelLabel(pct) {
+  if (pct >= 75) return 'alta';
+  if (pct >= 50) return 'media';
+  return 'baixa';
+}
+function dimNome(k) { return { D: 'Direção', E: 'Estrutura', R: 'Resultado' }[k]; }
+
+// ── Banco de leituras por perfil ──────────────────────
+// Chave: "tipo_dimBaixa"  (tipo = vidro/areia/rocha, dimBaixa = D/E/R)
+// Fallback: "tipo"
+const LEITURAS = {
+
+  // ════ VIDRO ════
+  'vidro_D': `Você construiu um negócio real — faturou, entregou, resolveu. Mas o seu Raio-X aponta algo específico: a sua sobrecarga não vem apenas de excesso de trabalho. Ela vem de uma ausência de direção clara.\n\nSem saber para onde ir, você tende a dizer sim para tudo. Cada oportunidade parece urgente. Cada demanda parece importante. O resultado é um negócio que se espalha por frentes demais — e por isso você sustenta tudo sozinha, porque não existe critério para filtrar o que merece a sua energia.\n\nO que vem antes da estrutura, neste caso, é a direção. Antes de organizar os processos, você precisa decidir para onde esse negócio vai — e o que ele vai parar de tentar ser.`,
+
+  'vidro_E': `Você construiu um negócio real. Mas a análise do seu Raio-X revela algo que provavelmente você já sente, mesmo sem nomear: o que está te sustentando é a sua força — não a estrutura do negócio.\n\nVocê tem clareza de onde quer chegar. Sabe o que é prioridade. Decide com critério. O problema está na camada abaixo: não existem processos que funcionem sem você, não existe delegação real, não existe um negócio que respira quando você sai.\n\nO próximo passo não é trabalhar mais. É parar de ser o sistema de suporte de tudo e construir a estrutura que executa a direção que você já tem.`,
+
+  'vidro_R': `Você chegou até aqui com força, clareza e comprometimento. O Raio-X identifica que tanto a sua direção quanto a estrutura do negócio têm fundação — o que ainda falta é converter isso em resultado sustentável.\n\nO seu crescimento ainda não se traduziu em previsibilidade. Você resolve, entrega e avança — mas a sensação de que tudo pode desmoronar a qualquer momento ainda está presente. Isso indica que a operação ainda depende mais da sua disposição do que da sua estratégia.\n\nA transição que precisa acontecer é de uma líder que sustenta resultados para um negócio que produz resultados com consistência.`,
+
+  // ════ AREIA ════
+  'areia_D': `Você está em movimento — mas sem uma direção suficientemente clara, esse movimento gasta mais do que deveria.\n\nSua estrutura está se formando. Existem processos, existem tentativas de delegação, existe organização parcial. O problema é que sem uma âncora estratégica definida, cada novo projeto, cliente ou oportunidade abala o que você acabou de construir.\n\nO que vai consolidar a sua estrutura não é mais organização. É mais clareza. Quando você decide o que esse negócio é — e o que ele não é — a estrutura para de oscilar porque existe um critério que a sustenta.`,
+
+  'areia_E': `Você percebeu que crescer no improviso tem um custo. Iniciou processos, testou delegações, organizou algumas frentes. Mas a sua estrutura ainda cede sob pressão — e você sabe exatamente quando isso acontece.\n\nA sua direção está clara. Você sabe o que quer. O que ainda falta é a camada de execução: processos que funcionem sem você, delegação com critério real, uma rotina que não dependa da sua disponibilidade emocional para existir.\n\nVocê está entre dois mundos. E o próximo movimento é decidir que a estrutura não é opcional — é a condição para o crescimento que você já visualiza.`,
+
+  'areia_R': `Você tem direção. Tem estrutura se formando. O que o seu Raio-X identifica como ponto crítico é a camada de resultado: o crescimento ainda não se traduziu em previsibilidade, estabilidade financeira e capacidade de expansão consciente.\n\nIsso significa que o trabalho está sendo feito, mas o retorno ainda não está consolidado. Você entrega, resolve, avança — mas a segurança de que o negócio vai continuar crescendo ainda depende do seu esforço constante, não da sua estratégia.\n\nO próximo passo é fechar o ciclo: transformar o que você já construiu em um sistema que gera resultado com consistência — não apenas quando você está no seu melhor.`,
+
+  // ════ ROCHA ════
+  'rocha_D': `Você construiu algo que se sustenta. O seu negócio tem estrutura, tem processos, tem resultado. O que o seu Raio-X identifica como próximo movimento é um refinamento de direção: para onde esse negócio vai nos próximos dois anos?\n\nVocê tem a base. O que ainda não está totalmente definido é a visão de expansão — qual posicionamento, qual mercado, qual autoridade você quer construir a partir do que já existe.\n\nSem essa clareza, a estrutura se mantém, mas não avança. E você já passou da fase de construção. Está na fase de escolha.`,
+
+  'rocha_E': `Você chegou em um ponto que a maioria das líderes ainda não atingiu: um negócio com estrutura real, que não colapsa na sua ausência e que cresce com mais consistência do que depende da sua presença.\n\nO que o seu Raio-X identifica agora é uma oportunidade de refinamento estrutural. Existem camadas do negócio que ainda funcionam mais por força da sua liderança do que por processos autônomos. E em alguns pontos, a delegação ainda acontece por confiança — não por critério documentado.\n\nIsso não compromete o que você construiu. Mas vai limitar o próximo nível de expansão se não for endereçado antes de escalar.`,
+
+  'rocha_R': `Sua estrutura está consolidada. Você lidera com clareza, delega com critério, e o negócio funciona com uma consistência que pouquíssimas líderes constroem de verdade.\n\nO que o Raio-X identifica agora é um único ponto de atenção: os resultados ainda não refletem completamente o tamanho do que você construiu. Seja por posicionamento, por visibilidade ou por uma oferta que ainda não está calibrada para o seu nível de autoridade — existe uma lacuna entre o que você entrega e o que o mercado reconhece.\n\nO próximo capítulo não é construir mais. É garantir que o que você já construiu seja visto, reconhecido e remunerado no nível que corresponde à sua estrutura.`
+};
+
+// Fallback genérico por tipo
+const LEITURAS_BASE = {
+  vidro: `Você construiu um negócio real. Faturou, entregou, resolveu. Mas a análise do seu Raio-X revela algo que provavelmente você já sente, mesmo sem nomear: a sua estrutura de crescimento ainda depende, de forma excessiva, da sua presença constante.\n\nVocê e o motor do negócio se tornaram a mesma coisa. Quando você para — por cansaço, doença ou descanso — o movimento desacelera ou para completamente. Isso não é fraqueza. É estrutura insuficiente para o tamanho do que você já construiu.\n\nO crescimento que você quer está do outro lado de uma reorganização estrutural — não de mais esforço.`,
+
+  areia: `Você percebeu que crescer no improviso tem um custo. Iniciou processos, testou delegações, organizou algumas frentes. Mas a sua estrutura ainda oscila — funciona bem em períodos de estabilidade e cede sob pressão ou volume.\n\nVocê está entre dois mundos: já não é quem sustentava tudo sozinha sem questionar, mas ainda não chegou em um negócio que funciona com consistência sem a sua presença constante.\n\nA boa notícia: você já tem o mais difícil — consciência. O que falta agora é consolidar o que você já iniciou em processos que não dependam do seu estado emocional nem da sua disponibilidade semanal.`,
+
+  rocha: `Sua avaliação revela uma líder que aprendeu — provavelmente da forma mais difícil — que crescimento sem estrutura tem um preço alto. E você decidiu não pagar esse preço indefinidamente.\n\nVocê criou processos. Delegou com critério. Definiu o que é seu e o que não é. O negócio funciona com independência real da sua presença diária. Isso é incomum. É construído. É resultado de decisões que a maioria ainda não tomou.\n\nO que se abre agora não é mais reorganização — é expansão com intenção.`
+};
+
+// ── Banco de itens por dimensão e nível ──────────────
+const FORCAS_BANCO = {
+  D_alta: ["Clareza estratégica consolidada — você sabe para onde vai e por quê", "Decisões guiadas por critério próprio, mesmo quando a pressão aumenta", "Foco protegido: você consegue dizer não ao que não pertence ao seu rumo"],
+  D_media: ["Percepção cada vez mais nítida do que de fato move o seu negócio", "Boa leitura de prioridades quando você reserva tempo para pensar", "Critérios de decisão começando a se firmar a partir da sua experiência"],
+  D_baixa: ["Coragem de avançar mesmo antes de ter todas as respostas", "Sensibilidade para perceber quando o rumo precisa ser recalibrado", "Disposição para rever o caminho antes de escalar o que não serve"],
+  E_alta: ["Operação que se mantém de pé com ou sem a sua presença diária", "Delegação feita com critério — responsabilidade real, não só repasse de tarefa", "Processos que seguram o negócio mesmo nas suas semanas mais ausentes"],
+  E_media: ["Primeiras engrenagens de organização já girando, ainda que parciais", "Capacidade de entregar mesmo quando o cenário fica instável", "Abertura honesta para rever como o negócio funciona por dentro"],
+  E_baixa: ["Enorme capacidade de execução e entrega sob pressão", "Comprometimento que sustenta a confiança da equipe e dos clientes", "Presença que segura a operação nos momentos decisivos"],
+  R_alta: ["Crescimento que se sustenta sem cobrar a sua saúde ou a sua lucidez", "Previsibilidade financeira: você enxerga o que entra e planeja a partir disso", "Espaço para usufruir do que constrói, sem viver atrás do próximo alvo"],
+  R_media: ["Resultados concretos entregues mesmo sem tudo estar consolidado", "Faturamento que se mantém mesmo nos meses mais adversos", "Sinais de previsibilidade surgindo: alguns meses já são mais estáveis"],
+  R_baixa: ["Potencial de resultado evidente — o crescimento está represado, não ausente", "Energia de sobra para transformar esforço em retorno consistente", "Consciência de que outro patamar de resultado pede outra estrutura"]
+};
+
+const ATENCAO_BANCO = {
+  D_alta: ["Clareza forte pode virar rigidez — algumas oportunidades fora do plano ainda merecem ser avaliadas", "Toda rota definida precisa de revisão periódica para acompanhar o tamanho do negócio"],
+  D_media: ["Suas decisões ainda oscilam entre o critério que você definiu e a urgência do dia", "Falta um filtro firme: nem toda oportunidade que aparece merece a sua energia"],
+  D_baixa: ["Sem um critério estratégico claro, cada escolha vira uma decisão do zero", "O foco se dispersa porque ainda não está definido o que merece prioridade", "Recusar o que não combina fica difícil enquanto não está claro o que combina"],
+  E_alta: ["A estrutura que te protege pode virar zona de conforto se não for desafiada", "O próximo salto vai exigir camadas operacionais que o negócio ainda não testou"],
+  E_media: ["Os processos existem no papel, mas ainda passam por você para acontecer", "A delegação é parcial: a tarefa sai, mas o controle invisível continua com você"],
+  E_baixa: ["As decisões se concentram em você — quase tudo passa pelas suas mãos", "Falta uma operação que ande sozinha quando você não está disponível", "A tendência é assumir o que não foi entregue, em vez de investigar a causa"],
+  R_alta: ["O seu posicionamento talvez ainda não traduza o tamanho do que você construiu", "A expansão pode estar contida por visibilidade, não por capacidade"],
+  R_media: ["O crescimento é real, mas instável — meses fortes seguidos de meses de aperto", "O faturamento ainda responde à sua intensidade, não à estrutura do negócio"],
+  R_baixa: ["Falta previsibilidade: cada mês parece recomeçar do zero", "Aproveitar os resultados é difícil enquanto a sensação de insegurança persiste", "O esforço ainda não se converte em expansão consciente"]
+};
+
+const RISCOS_BANCO = {
+  D_baixa: ["Sem um filtro de decisão, qualquer demanda parece urgente e tudo disputa a sua atenção", "Um negócio que avança em todas as direções ao mesmo tempo — e, por isso, não consolida nenhuma"],
+  E_baixa: ["Exaustão silenciosa que se acumula e só aparece quando já cobrou um preço", "Fragilidade operacional: qualquer imprevisto sacode o negócio inteiro", "Equipe que não amadurece em autonomia porque você está sempre no centro resolvendo"],
+  R_baixa: ["Crescimento limitado ao teto da sua disponibilidade pessoal", "Dificuldade de escalar quando o resultado depende da sua energia, não do sistema"],
+  D_media: ["Oscilação de rota: fases de clareza seguidas de períodos de dispersão"],
+  E_media: ["Estrutura que segura nos bons momentos e cede quando o volume aperta"],
+  R_media: ["Instabilidade financeira intermitente que trava qualquer plano de longo prazo"],
+  D_alta: ["Excesso de foco: boas oportunidades podem ser descartadas por rigidez de rota"],
+  E_alta: ["Expansão prematura: a estrutura de hoje sustenta este nível, mas talvez não o próximo"],
+  R_alta: ["Submonetização: o resultado existe, mas ainda não reflete o valor que você entrega"]
+};
+
+const RECOMENDACAO_BANCO = {
+  D_baixa: [
+    "Antes de abrir qualquer nova frente, responda em uma frase: para onde este negócio vai nos próximos 12 meses?",
+    "Defina uma única pergunta de filtro que você fará a toda nova oportunidade antes de aceitá-la",
+    "Escolha o que o negócio vai deixar de tentar ser para se tornar excelente no que realmente é"
+  ],
+  E_baixa: [
+    "Liste as decisões que hoje só passam por você e pergunte a cada uma: isso precisa mesmo ser você?",
+    "A cada mês, transforme um processo em protocolo que outra pessoa consiga executar sem a sua presença",
+    "Trate a delegação como construção, não como perda de controle — é ela que devolve o seu descanso"
+  ],
+  R_baixa: [
+    "Monte um painel financeiro mensal simples: o que entrou, o que saiu e para onde aponta a tendência",
+    "Concentre energia nos produtos de maior margem antes de lançar qualquer oferta nova",
+    "Desenhe uma fonte de receita que não dependa da sua intensidade — recorrência, retainer ou programa"
+  ],
+  D_media: [
+    "Releia a sua oferta principal: ela ainda traduz exatamente o que você quer entregar?",
+    "Eleja três prioridades inegociáveis para o trimestre e proteja a agenda em torno delas"
+  ],
+  E_media: [
+    "Consolide o que já funciona antes de abrir novas frentes ou produtos",
+    "Documente agora os critérios que permitem que outra pessoa decida no seu lugar"
+  ],
+  R_media: [
+    "Invista em posicionamento: clareza externa começa a atrair clientes melhores e mais alinhados",
+    "Revise a sua precificação — você cobra pelo valor que entrega ou pelo tempo que gasta?"
+  ],
+  D_alta: [
+    "Use a sua clareza para checar se o mercado realmente enxerga o que você já construiu",
+    "O próximo nível de direção é escolher onde concentrar autoridade, não apenas o que fazer"
+  ],
+  E_alta: [
+    "Documente os processos que ainda dependem do seu julgamento — é ali que mora o próximo nível de autonomia",
+    "Mapeie quais frentes escalam com a estrutura atual antes de criar novas"
+  ],
+  R_alta: [
+    "O próximo movimento é expandir autoridade e posicionamento premium, não acumular mais trabalho",
+    "Busque formatos de oferta que multipliquem o seu impacto sem multiplicar o seu tempo"
+  ]
+};
+
+// ── Subtítulos por perfil ─────────────────────────────
+const SUBTITULOS = {
+  vidro: "Você chegou longe sustentando tudo sozinha. Essa é a sua maior força — e o seu maior risco.",
+  areia: "Você já iniciou o movimento certo. A estrutura existe, mas ainda oscila. O que falta agora é consolidação.",
+  rocha: "Você construiu algo que se sustenta. Agora a pergunta certa é: até onde você quer ir?"
+};
+
+// ── CTA DINÂMICO — gerado por combinação de pilares ──
+// Chave: "forte_fraco"  ex: "D_E", "E_R", "R_D", "D_baixo" etc.
+// Retorna { title, body, conexao }
+function gerarCTA(tipo, dimForte, dimBaixa, nForte, nBaixa, scores) {
+  var nomeF = dimNome(dimForte);
+  var nomeB = dimNome(dimBaixa);
+
+  // ── Conexão entre pilares (como o forte apoia o fraco)
+  var conexao = {
+    'D': 'Use a clareza que você já tem para construir processos, limites e critérios de delegação — a visão precisa de estrutura para se tornar movimento.',
+    'E': 'Use a capacidade de organização que você construiu para criar mais previsibilidade nos seus resultados — estrutura sem resultado é potencial represado.',
+    'R': 'Use os resultados já conquistados como argumento para investir no fortalecimento da sua estrutura — quem entrega tem autoridade para organizar.'
+  }[dimForte] || '';
+
+  // ── Título e corpo por combinação específica ──────────────
+  var combos = {
+
+    // Direção forte
+    'D_E': {
+      title: 'Você tem a visão. O que falta é a estrutura que a executa.',
+      body:  'Você possui clareza sobre onde quer chegar — e isso é mais raro do que parece. Seu desafio não está na visão. Está em construir uma estrutura compatível com ela. Sem isso, a sua liderança vai continuar sustentando crescimento através de esforço e centralização. A prioridade é transformar clareza em sustentação real.'
+    },
+    'D_R': {
+      title: 'Clareza existe. Agora ela precisa se converter em resultado consistente.',
+      body:  'Você sabe para onde vai e tem processos que sustentam o movimento. O que ainda falta é fechar o ciclo: transformar capacidade e clareza em um faturamento mais previsível e uma expansão que você consiga planejar — não apenas executar.'
+    },
+
+    // Estrutura forte
+    'E_D': {
+      title: 'Sua estrutura está pronta. Ela está esperando por uma direção clara.',
+      body:  'Você construiu bases sólidas — processos, delegação, organização. O problema é que, sem uma direção estratégica definida, essa estrutura rende menos do que poderia, porque falta um eixo que a oriente. O próximo passo é decidir para onde o negócio vai — e usar o que você já construiu para chegar lá com mais velocidade.'
+    },
+    'E_R': {
+      title: 'Você tem estrutura. Agora é hora de transformá-la em resultado previsível.',
+      body:  'Sua capacidade de organização e sustentação já existe. O próximo movimento não é estruturar mais. É utilizar essa estrutura para gerar resultados mais consistentes e previsíveis. A oportunidade está em transformar capacidade instalada em expansão estratégica.'
+    },
+
+    // Resultado forte
+    'R_E': {
+      title: 'Você gera resultado. Mas sua estrutura pode não estar acompanhando.',
+      body:  'Os números mostram que você tem capacidade real de crescimento. Existe um alerta importante, porém: sua estrutura atual pode não estar acompanhando a velocidade desse crescimento. Se não for endereçado agora, o resultado vai continuar dependendo exclusivamente do seu esforço — e isso tem um teto.'
+    },
+    'R_D': {
+      title: 'Resultado existe. Direção vai determinar até onde ele vai.',
+      body:  'Você entrega. Cresce. Sustenta. O que o seu Raio-X aponta é que esse crescimento ainda não tem uma direção suficientemente clara para definir quais resultados você quer priorizar nos próximos 12 meses. Sem isso, o crescimento continua, mas disperso e difícil de capitalizar.'
+    }
+  };
+
+  // Fallback por pilar mais fraco
+  var fallbacks = {
+    'D': {
+      title: 'Antes de acelerar, é preciso definir para onde.',
+      body:  'Quando a direção não está bem definida, a tendência é aumentar o volume de trabalho sem necessariamente aumentar a consistência dos resultados. Sua prioridade estratégica agora é clareza: decidir com mais precisão para executar com mais segurança — e deixar de dispersar energia em tudo de uma vez.'
+    },
+    'E': {
+      title: 'Crescimento sem estrutura chega a um teto — e você já está perto dele.',
+      body:  'Você tem visão e resultado. O que ainda falta é a camada de execução: processos que funcionem sem você, delegação com critério real, uma operação que respira mesmo quando você está indisponível. Sem isso, você vai continuar sendo o ponto de apoio de cada tarefa — e esse modelo não escala.'
+    },
+    'R': {
+      title: 'Estrutura e direção existem. Agora elas precisam gerar resultado consistente.',
+      body:  'Você tem clareza e organização. O próximo movimento é fechar o ciclo: transformar o que você já construiu em previsibilidade financeira e expansão consciente. Resultado sustentável não é consequência de mais trabalho — é consequência de uma estrutura que já sabe o que produzir e para quem.'
+    }
+  };
+
+  // Ajuste fino por nível do pilar forte (rocha com tudo alto → mensagem de expansão)
+  var isRochaAlto = tipo === 'rocha' && scores.D >= 70 && scores.E >= 70 && scores.R >= 70;
+  if (isRochaAlto) {
+    return {
+      title: 'Você construiu algo que pouquíssimas líderes constroem. O próximo capítulo é expansão.',
+      body:  'Direção, estrutura e resultado estão alinhados. O que se abre agora não é reorganização — é posicionamento de autoridade, expansão de ticket e ecossistema de resultado. O Método DER(tm) existe exatamente para líderes que chegaram até aqui e querem crescer sem reconstruir tudo do zero.',
+      conexao: 'Use os três pilares juntos como base para o próximo nível: mais visibilidade, maior ticket médio e expansão com intencionalidade.'
+    };
+  }
+
+  var chave = dimForte + '_' + dimBaixa;
+  var dados  = combos[chave] || fallbacks[dimBaixa] || fallbacks['E'];
+
+  return {
+    title:   dados.title,
+    body:    dados.body,
+    conexao: conexao
+  };
+}
+
+// ── Motor principal de geração de resultado ───────────
+function gerarResultadoPersonalizado(tipo, scores) {
+  var D = nivelLabel(scores.D);
+  var E = nivelLabel(scores.E);
+  var R = nivelLabel(scores.R);
+
+  // Ordenar dimensões
+  var dims = { D: scores.D, E: scores.E, R: scores.R };
+  var sorted = Object.entries(dims).sort(function(a,b){ return a[1]-b[1]; });
+  var dimBaixa    = sorted[0][0];
+  var dimSegBaixa = sorted[1][0];
+  var dimForte    = sorted[2][0];
+  var dimMedia    = sorted[1][0];
+
+  var nBaixa  = nivelLabel(dims[dimBaixa]);
+  var nSB     = nivelLabel(dims[dimSegBaixa]);
+  var nForte  = nivelLabel(dims[dimForte]);
+  var nMedia  = nivelLabel(dims[dimMedia]);
+
+  // Leitura personalizada (por tipo + dim mais fraca)
+  var chave   = tipo + '_' + dimBaixa;
+  var leitura = LEITURAS[chave] || LEITURAS_BASE[tipo];
+
+  // Forças: 2 da dim forte + 1 da dim média
+  var forcas = [].concat(
+    (FORCAS_BANCO[dimForte + '_' + nForte] || []).slice(0,2),
+    (FORCAS_BANCO[dimMedia  + '_' + nMedia] || []).slice(0,1)
+  );
+
+  // Atenção: 2 da dim mais fraca + 1 da segunda
+  var labelAtencao = tipo === 'rocha' ? 'Oportunidades de evolução' : 'Pontos de atenção';
+  var atencao = [].concat(
+    (ATENCAO_BANCO[dimBaixa    + '_' + nBaixa] || []).slice(0,2),
+    (ATENCAO_BANCO[dimSegBaixa + '_' + nSB]    || []).slice(0,1)
+  );
+
+  // Riscos: da dim mais fraca
+  var riscos = (RISCOS_BANCO[dimBaixa + '_' + nBaixa] || [
+    'O que nao e endereçado hoje limita o proximo nivel de crescimento',
+    'Crescimento que depende do esforco da lider — e nao da estrutura do negocio'
+  ]).slice(0,3);
+
+  // Recomendações: 2 da dim mais fraca + 1 da segunda
+  var rec = [].concat(
+    (RECOMENDACAO_BANCO[dimBaixa    + '_' + nBaixa] || []).slice(0,2),
+    (RECOMENDACAO_BANCO[dimSegBaixa + '_' + nSB]    || []).slice(0,1)
+  );
+
+  // ── Frases personalizadas (Camada 2) ──
+  // Quando duas (ou três) dimensões estão muito próximas, deixamos de eleger
+  // uma única predominante e passamos a falar em combinação / equilíbrio.
+  var GAP = 7; // diferença, em pontos percentuais, que caracteriza "muito próximas"
+  var amplitude   = dims[dimForte] - dims[dimBaixa];
+  var topoProximo = (dims[dimForte]    - dims[dimMedia]) <= GAP;
+  var baseProxima = (dims[dimSegBaixa] - dims[dimBaixa]) <= GAP;
+  var equilibrado = (amplitude <= GAP) || (topoProximo && baseProxima);
+
+  var fraseForte, frasePrioridade;
+
+  if (equilibrado) {
+    fraseForte      = 'Suas dimensões caminham muito próximas — um perfil equilibrado entre Direção, Estrutura e Resultado. Sua força não está em um pilar isolado, e sim na combinação predominante entre eles.';
+    frasePrioridade = 'Como nenhuma dimensão se sobressai sozinha, sua prioridade é evoluir de forma integrada: sustentar os três pilares juntos, sem deixar nenhum para trás.';
+  } else if (topoProximo) {
+    fraseForte      = 'Suas dimensões mais desenvolvidas são ' + dimNome(dimForte) + ' e ' + dimNome(dimMedia) + ', em forças complementares — use essa combinação predominante como alavanca para o próximo movimento.';
+    frasePrioridade = 'Sua prioridade estratégica está em ' + dimNome(dimBaixa) + ': é ali que o crescimento vai ganhar consistência e sustentação.';
+  } else if (baseProxima) {
+    fraseForte      = 'Sua dimensão mais desenvolvida é ' + dimNome(dimForte) + ' — use isso como alavanca para o próximo movimento.';
+    frasePrioridade = 'Sua prioridade estratégica está na combinação entre ' + dimNome(dimBaixa) + ' e ' + dimNome(dimSegBaixa) + ': é nesse par que o crescimento vai ganhar consistência e sustentação.';
+  } else {
+    fraseForte      = 'Sua dimensão mais desenvolvida é ' + dimNome(dimForte) + ' — use isso como alavanca para o próximo movimento.';
+    frasePrioridade = 'Sua prioridade estratégica está em ' + dimNome(dimBaixa) + ': é ali que o crescimento vai ganhar consistência e sustentação.';
+  }
+
+  // CTA totalmente dinâmico
+  var cta = gerarCTA(tipo, dimForte, dimBaixa, nForte, nBaixa, scores);
+
+  return {
+    tipo:       tipo,
+    titleHTML:  { vidro: 'Estrutura<br>de <em>Vidro</em>', areia: 'Estrutura<br>de <em>Areia</em>', rocha: 'Estrutura<br><em>Rocha</em>' }[tipo],
+    tipoLabel:  { vidro: 'Estrutura de Vidro', areia: 'Estrutura de Areia', rocha: 'Estrutura Rocha' }[tipo],
+    subtitle:   SUBTITULOS[tipo],
+    leitura:    leitura,
+    fraseForte: fraseForte,
+    frasePrioridade: frasePrioridade,
+    labelAtencao: labelAtencao,
+    forcas:     forcas,
+    atencao:    atencao,
+    riscos:     riscos,
+    recomendacao: rec,
+    ctaTitle:   cta.title,
+    ctaBody:    cta.body,
+    ctaConexao: cta.conexao,
+    dimBaixa:   dimBaixa,
+    dimForte:   dimForte
+  };
+}
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let currentQ      = 0;
+let answers       = new Array(questions.length).fill(null);
+let dadosUsuario  = { nome: '', email: '', wpp: '' };
+let tipoResultado = '';
+let scoresGlobal  = {};
+let resultadoAtual = null; // objeto gerado pelo motor
+
+/* ══════════════════════════════════════════
+   TELAS
+══════════════════════════════════════════ */
+const SCREENS = ['screen-intro','screen-quiz','screen-cadastro','screen-loading','screen-result'];
+
+function show(id) {
+  SCREENS.forEach(s => { document.getElementById(s).style.display = 'none'; });
+  document.getElementById(id).style.display = 'flex';
+  document.getElementById(id).style.flexDirection = 'column';
+  window.scrollTo(0, 0);
+}
+
+/* ══════════════════════════════════════════
+   QUIZ
+══════════════════════════════════════════ */
+function startQuiz() {
+  currentQ = 0;
+  answers  = new Array(questions.length).fill(null);
+  show('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-dimension').textContent = q.dim;
+  document.getElementById('q-number').textContent    = 'Pergunta ' + String(currentQ + 1).padStart(2,'0');
+  document.getElementById('q-text').innerHTML        = q.text;
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.scale.forEach(function(opt, i) {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = '<span class="opt-indicator">' + (answers[currentQ] === i ? '✓' : '') + '</span>' + opt.label;
+    btn.onclick = (function(idx){ return function(){ selectOption(idx); }; })(i);
+    grid.appendChild(btn);
+  });
+
+  const pct = ((currentQ + 1) / questions.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-txt').textContent = (currentQ + 1) + ' de ' + questions.length;
+  document.getElementById('btn-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  const btnNext = document.getElementById('btn-next');
+  btnNext.textContent = currentQ === questions.length - 1 ? 'Ver resultado →' : 'Próxima →';
+  btnNext.className   = 'btn-next' + (answers[currentQ] !== null ? ' active' : '');
+}
+
+function selectOption(idx) { answers[currentQ] = idx; renderQuestion(); }
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); }
+  else { show('screen-cadastro'); }
+}
+
+function prevQuestion() { if (currentQ > 0) { currentQ--; renderQuestion(); } }
+
+/* ══════════════════════════════════════════
+   CADASTRO
+══════════════════════════════════════════ */
+function submitCadastro() {
+  const nome    = document.getElementById('campo-nome').value.trim();
+  const email   = document.getElementById('campo-email').value.trim();
+  const wpp     = document.getElementById('campo-wpp').value.trim();
+  const consent = document.getElementById('campo-consent').checked;
+
+  ['campo-nome','campo-email','campo-wpp','campo-consent'].forEach(function(id) {
+    document.getElementById(id).classList.remove('field-erro');
+  });
+  document.getElementById('cadastro-erro').style.display = 'none';
+
+  var ok = true;
+  if (!nome)                         { document.getElementById('campo-nome').classList.add('field-erro'); ok = false; }
+  if (!email || !email.includes('@')){ document.getElementById('campo-email').classList.add('field-erro'); ok = false; }
+  if (!wpp)                          { document.getElementById('campo-wpp').classList.add('field-erro'); ok = false; }
+  if (!consent)                      { document.getElementById('campo-consent').classList.add('field-erro'); ok = false; }
+
+  if (!ok) { document.getElementById('cadastro-erro').style.display = 'block'; return; }
+
+  dadosUsuario = { nome: nome, email: email, wpp: wpp };
+  show('screen-loading');
+  setTimeout(showResult, 2400);
+}
+
+/* ══════════════════════════════════════════
+   CÁLCULO DE SCORE
+══════════════════════════════════════════ */
+function calcScore() {
+  let D = 0, E = 0, R = 0, dC = 0, eC = 0, rC = 0;
+  questions.forEach(function(q, i) {
+    var raw   = answers[i] !== null ? q.scale[answers[i]].value : 3;
+    var score = q.reverse ? (6 - raw) : raw;
+    if (q.weight.D) { D += score; dC++; }
+    if (q.weight.E) { E += score; eC++; }
+    if (q.weight.R) { R += score; rC++; }
+  });
+  return {
+    D:     Math.round((D / (dC * 5)) * 100),
+    E:     Math.round((E / (eC * 5)) * 100),
+    R:     Math.round((R / (rC * 5)) * 100),
+    total: Math.round(((D + E + R) / ((dC + eC + rC) * 5)) * 100)
+  };
+}
+
+/* ══════════════════════════════════════════
+   RESULTADO
+══════════════════════════════════════════ */
+function showResult() {
+  var scores = calcScore();
+  scoresGlobal = scores;
+
+  if      (scores.total >= 70) tipoResultado = 'rocha';
+  else if (scores.total >= 42) tipoResultado = 'areia';
+  else                          tipoResultado = 'vidro';
+
+  resultadoAtual = gerarResultadoPersonalizado(tipoResultado, scores);
+  var r = resultadoAtual;
+
+  document.getElementById('r-title').innerHTML    = r.titleHTML;
+  document.getElementById('r-subtitle').textContent = r.subtitle;
+
+  // Leitura com frases de força e prioridade
+  document.getElementById('r-leitura').innerHTML =
+    r.leitura.replace(/\n\n/g,'<br><br>') +
+    '<br><br><strong style="color:var(--dourado-light);font-style:italic;">' +
+    r.fraseForte + '</strong>';
+
+  // Barras de score
+  var barsEl = document.getElementById('score-bars');
+  barsEl.innerHTML = '';
+  [['Direção', scores.D], ['Estrutura', scores.E], ['Resultado', scores.R]].forEach(function(arr) {
+    barsEl.innerHTML +=
+      '<div class="score-dim">' +
+      '<span class="score-dim-label">' + arr[0] + '</span>' +
+      '<div class="score-track"><div class="score-fill" data-pct="' + arr[1] + '" style="width:0%"></div></div>' +
+      '<span class="score-pct">' + arr[1] + '%</span></div>';
+  });
+
+  // Listas
+  function fillList(id, items) {
+    document.getElementById(id).innerHTML = items.map(function(i){ return '<li>' + i + '</li>'; }).join('');
+  }
+  fillList('r-forcas', r.forcas);
+  fillList('r-atencao', r.atencao);
+  fillList('r-riscos', r.riscos);
+  fillList('r-recomendacao', r.recomendacao);
+
+  document.getElementById('r-atencao-label').textContent =
+    tipoResultado === 'rocha' ? 'Oportunidades de evolução' : 'Pontos de atenção';
+
+  // Prioridade estratégica — injetada na seção de recomendações como frase-âncora
+  var recEl = document.getElementById('r-recomendacao');
+  recEl.insertAdjacentHTML('beforebegin',
+    '<p style="font-family:var(--ff-serif);font-size:15px;font-style:italic;color:rgba(200,169,106,0.85);margin-bottom:16px;padding-left:0;">' +
+    r.frasePrioridade + '</p>');
+
+  document.getElementById('cta-title').textContent = r.ctaTitle;
+  document.getElementById('cta-body').textContent  = r.ctaBody;
+  var conexaoEl = document.getElementById('cta-conexao');
+  if (r.ctaConexao) {
+    conexaoEl.textContent = r.ctaConexao;
+    conexaoEl.style.display = 'block';
+  } else {
+    conexaoEl.style.display = 'none';
+  }
+
+  // Botão WhatsApp
+  var nomeLabel = dadosUsuario.nome ? 'Meu nome é ' + dadosUsuario.nome + '. ' : '';
+  var msgWpp = encodeURIComponent(
+    'Olá, Luana.\n\n' +
+    nomeLabel + 'Acabei de concluir a avaliação e recebi meu resultado.\n\n' +
+    'Gostaria de aprofundar minha análise e entender quais são os próximos passos para fortalecer minha estrutura de liderança e sustentar meu crescimento de forma mais consistente.\n\n' +
+    'Meu resultado foi: ' + r.tipoLabel + '\n\nAguardo seu retorno.'
+  );
+  document.getElementById('btn-wpp').href = 'https://wa.me/message/A5BZN7YKN55BB1?text=' + msgWpp;
+
+  show('screen-result');
+
+  setTimeout(function() {
+    document.querySelectorAll('.score-fill').forEach(function(el) {
+      el.style.width = el.dataset.pct + '%';
+    });
+  }, 300);
+}
+
+/* ══════════════════════════════════════════
+   PDF — geração robusta sem dependência
+   de CDN: usa data-URI + iframe para
+   compatibilidade universal desktop/mobile
+══════════════════════════════════════════ */
+function baixarPDF() {
+  // Verifica disponibilidade da lib
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert('Aguarde um momento e tente novamente — a biblioteca de PDF ainda está carregando.');
+    return;
+  }
+
+  try {
+    var r   = resultadoAtual;
+    if (!r) { alert('Resultado não encontrado. Por favor, complete a avaliação.'); return; }
+
+    var jsPDF = window.jspdf.jsPDF;
+    var doc   = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+
+    var COR   = [200, 169, 106];
+    var BRANCO= [247, 244, 240];
+    var CINZA = [184, 178, 170];
+    var ESCURO= [107, 101,  96];
+    var W     = 210;
+    var MG    = 22;
+    var CW    = W - MG * 2;
+    var y     = 0;
+
+    // Sanitiza texto: remove caracteres fora do latin-1 que jsPDF não suporta
+    function san(str) {
+      if (!str) return '';
+      return str
+        .replace(/\u2014/g, '--')   // em dash
+        .replace(/\u2013/g, '-')    // en dash
+        .replace(/\u2018|\u2019/g,"'")
+        .replace(/\u201C|\u201D/g,'"')
+        .replace(/™/g, '(TM)')
+        .replace(/®/g, '(R)')
+        .replace(/[^\x00-\xFF]/g, '?');
+    }
+
+    // Nova pagina com fundo preto
+    function novaPagina() {
+      doc.addPage();
+      doc.setFillColor(13, 10, 11);
+      doc.rect(0, 0, 210, 297, 'F');
+      y = 24;
+    }
+
+    // Verifica quebra de pagina
+    function checkY(minEspaco) {
+      if (y + (minEspaco || 10) > 278) { novaPagina(); }
+    }
+
+    // Texto com quebra de linha automatica
+    function textBlock(texto, x, fontSize, cor, fontStyle, maxW) {
+      doc.setFontSize(fontSize);
+      doc.setFont('helvetica', fontStyle || 'normal');
+      doc.setTextColor(cor[0], cor[1], cor[2]);
+      var linhas = doc.splitTextToSize(san(texto), maxW || CW);
+      linhas.forEach(function(ln) {
+        checkY(fontSize * 0.5);
+        doc.text(ln, x, y);
+        y += fontSize * 0.42;
+      });
+      return linhas.length;
+    }
+
+    // ── Pagina 1 — fundo preto
+    doc.setFillColor(13, 10, 11);
+    doc.rect(0, 0, 210, 297, 'F');
+
+    // Linha topo
+    doc.setDrawColor(COR[0], COR[1], COR[2]);
+    doc.setLineWidth(0.3);
+    doc.line(MG, 16, W - MG, 16);
+
+    y = 26;
+    doc.setFontSize(7);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(COR[0], COR[1], COR[2]);
+    doc.text(san('METODO DER(TM)  .  AVALIACAO ESTRATEGICA'), W / 2, y, { align: 'center' });
+
+    y += 13;
+    doc.setFontSize(20);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(BRANCO[0], BRANCO[1], BRANCO[2]);
+    doc.text(san('Raio-X de Sustentacao da Lider(TM)'), W / 2, y, { align: 'center' });
+
+    y += 9;
+    doc.setFontSize(13);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(COR[0], COR[1], COR[2]);
+    doc.text(san(r.tipoLabel), W / 2, y, { align: 'center' });
+
+    y += 7;
+    doc.setFontSize(9);
+    doc.setTextColor(CINZA[0], CINZA[1], CINZA[2]);
+    var subL = doc.splitTextToSize(san(r.subtitle), CW);
+    doc.text(subL, W / 2, y, { align: 'center' });
+    y += subL.length * 4.8 + 7;
+
+    // Linha divisória
+    doc.setDrawColor(COR[0], COR[1], COR[2]);
+    doc.setLineWidth(0.2);
+    doc.line(MG, y, W - MG, y);
+    y += 9;
+
+    // Nome da usuaria
+    if (dadosUsuario.nome) {
+      doc.setFontSize(7.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(ESCURO[0], ESCURO[1], ESCURO[2]);
+      doc.text(san('DEVOLUTIVA PARA: ' + dadosUsuario.nome.toUpperCase()), MG, y);
+      y += 9;
+    }
+
+    // Barras de score
+    [['DIRECAO', scoresGlobal.D], ['ESTRUTURA', scoresGlobal.E], ['RESULTADO', scoresGlobal.R]].forEach(function(arr) {
+      doc.setFontSize(7.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(CINZA[0], CINZA[1], CINZA[2]);
+      doc.text(arr[0], MG, y);
+      doc.setTextColor(COR[0], COR[1], COR[2]);
+      doc.text(arr[1] + '%', W - MG, y, { align: 'right' });
+      doc.setFillColor(40, 35, 36);
+      doc.rect(MG + 30, y - 3, CW - 34, 2.5, 'F');
+      doc.setFillColor(COR[0], COR[1], COR[2]);
+      doc.rect(MG + 30, y - 3, (CW - 34) * (arr[1] / 100), 2.5, 'F');
+      y += 9;
+    });
+
+    y += 3;
+    doc.setDrawColor(40, 35, 36);
+    doc.line(MG, y, W - MG, y);
+    y += 8;
+
+    // ── Leitura estratégica
+    doc.setTextColor(COR[0], COR[1], COR[2]);
+    doc.setFontSize(7.5);
+    doc.setFont('helvetica', 'bold');
+    doc.text(san('LEITURA ESTRATEGICA'), MG, y);
+    y += 7;
+
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(220, 215, 208);
+    var leituraTxt = r.leitura.replace(/\n\n/g, '\n') + '\n\n' + r.fraseForte;
+    var leitL = doc.splitTextToSize(san(leituraTxt), CW);
+    leitL.forEach(function(ln) {
+      checkY(6);
+      doc.text(ln, MG, y);
+      y += 5.2;
+    });
+    y += 5;
+
+    // ── Seções personalizadas
+    var secoes = [
+      { label: 'PONTOS DE FORCA',          items: r.forcas },
+      { label: tipoResultado === 'rocha' ? 'OPORTUNIDADES DE EVOLUCAO' : 'PONTOS DE ATENCAO', items: r.atencao },
+      { label: 'RISCOS ATUAIS',            items: r.riscos },
+      { label: 'RECOMENDACAO ESTRATEGICA', items: r.recomendacao, extra: r.frasePrioridade }
+    ];
+
+    secoes.forEach(function(sec) {
+      checkY(20);
+      doc.setDrawColor(COR[0], COR[1], COR[2]);
+      doc.setLineWidth(0.2);
+      doc.line(MG, y, W - MG, y);
+      y += 6;
+
+      doc.setTextColor(COR[0], COR[1], COR[2]);
+      doc.setFontSize(7.5);
+      doc.setFont('helvetica', 'bold');
+      doc.text(san(sec.label), MG, y);
+      y += 7;
+
+      if (sec.extra) {
+        doc.setFontSize(8.5);
+        doc.setFont('helvetica', 'italic');
+        doc.setTextColor(COR[0], COR[1], COR[2]);
+        var extL = doc.splitTextToSize(san(sec.extra), CW);
+        extL.forEach(function(ln) {
+          checkY(6);
+          doc.text(ln, MG, y);
+          y += 5;
+        });
+        y += 3;
+      }
+
+      sec.items.forEach(function(item) {
+        checkY(8);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(200, 195, 188);
+        var wL = doc.splitTextToSize(san('-- ' + item), CW - 4);
+        wL.forEach(function(ln) {
+          checkY(6);
+          doc.text(ln, MG + 2, y);
+          y += 5;
+        });
+        y += 1;
+      });
+      y += 4;
+    });
+
+    // ── Próximo Passo (CTA personalizado no PDF)
+    checkY(30);
+    doc.setDrawColor(COR[0], COR[1], COR[2]);
+    doc.setLineWidth(0.2);
+    doc.line(MG, y, W - MG, y);
+    y += 6;
+
+    doc.setTextColor(COR[0], COR[1], COR[2]);
+    doc.setFontSize(7.5);
+    doc.setFont('helvetica', 'bold');
+    doc.text(san('PROXIMO PASSO'), MG, y);
+    y += 7;
+
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(BRANCO[0], BRANCO[1], BRANCO[2]);
+    var ctaTL = doc.splitTextToSize(san(r.ctaTitle), CW);
+    ctaTL.forEach(function(ln) { checkY(7); doc.text(ln, MG, y); y += 5.5; });
+    y += 3;
+
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(CINZA[0], CINZA[1], CINZA[2]);
+    var ctaBL = doc.splitTextToSize(san(r.ctaBody), CW);
+    ctaBL.forEach(function(ln) { checkY(6); doc.text(ln, MG, y); y += 5; });
+    y += 3;
+
+    if (r.ctaConexao) {
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'italic');
+      doc.setTextColor(COR[0], COR[1], COR[2]);
+      var conL = doc.splitTextToSize(san(r.ctaConexao), CW - 6);
+      conL.forEach(function(ln) { checkY(6); doc.text(ln, MG + 4, y); y += 5; });
+    }
+    y += 6;
+    var totalPages = doc.getNumberOfPages();
+    for (var pg = 1; pg <= totalPages; pg++) {
+      doc.setPage(pg);
+      doc.setDrawColor(COR[0], COR[1], COR[2]);
+      doc.setLineWidth(0.2);
+      doc.line(MG, 284, W - MG, 284);
+      doc.setFontSize(7.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(COR[0], COR[1], COR[2]);
+      doc.text(san('Ana Rosas Santos  .  Luana Souza  .  Metodo DER(TM)'), W / 2, 289, { align: 'center' });
+      doc.setTextColor(ESCURO[0], ESCURO[1], ESCURO[2]);
+      doc.text(san('Eu estruturo o que o crescimento expoe.'), W / 2, 293.5, { align: 'center' });
+      if (totalPages > 1) {
+        doc.setFontSize(7);
+        doc.setTextColor(ESCURO[0], ESCURO[1], ESCURO[2]);
+        doc.text(pg + ' / ' + totalPages, W - MG, 293.5, { align: 'right' });
+      }
+    }
+
+    // ── Download: usa output('blob') + link programático
+    // Compatível com Chrome, Firefox, Safari desktop e Android/iOS
+    var blob = doc.output('blob');
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'raio-x-sustentacao-' + tipoResultado + '.pdf';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    // Libera memória após 2s
+    setTimeout(function() {
+      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    }, 2000);
+
+  } catch(err) {
+    console.error('Erro ao gerar PDF:', err);
+    alert('Nao foi possivel gerar o PDF neste dispositivo. Tente pelo computador ou use a funcao de impressao do navegador (Ctrl+P / Cmd+P).');
+  }
+}
+</script>
+</body>
+</html>
