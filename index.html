@@ -827,7 +827,7 @@
   </div>
 
   <div class="result-footer">
-    <p class="footer-logo">Ana Rosas Santos &nbsp;·&nbsp; Luana Souza &nbsp;·&nbsp; Método DER™</p>
+    <p class="footer-logo">Ana Rosa dos Santos e Luana Souza &nbsp;·&nbsp; Método DER™</p>
   </div>
 </div>
 
@@ -866,447 +866,771 @@ const questions = [
   // ── D — DIREÇÃO (5) ──
   {
     dim: "D — Direção",
-    // Pergunta de percepção → escala de concordância
-    text: "Tenho clareza sobre qual é a minha principal prioridade de negócio para os próximos 90 dias.",
+    text: "Tenho clareza sobre qual é a minha principal prioridade de negócio para os próximos 90 dias — e sei o que fica de fora.",
     scale: ESCALA_ACORDO,
-    weight: { D: 1 }
+    weight: { D: 1 },
+    hi: "você sabe nomear a sua prioridade central e o que deixar de fora",
+    lo: "a sua prioridade ainda se dilui entre frentes que disputam a mesma energia"
   },
   {
     dim: "D — Direção",
-    // Comportamento repetido → frequência
-    text: "Quando surgem muitas demandas ao mesmo tempo, consigo decidir rapidamente o que vem primeiro.",
+    text: "Quando várias demandas chegam ao mesmo tempo, decido com rapidez o que vem primeiro — sem travar na escolha.",
     scale: ESCALA_FREQ,
-    weight: { D: 1 }
+    weight: { D: 1 },
+    hi: "você decide com rapidez mesmo quando tudo chega junto",
+    lo: "a decisão emperra quando muitas demandas chegam ao mesmo tempo"
   },
   {
     dim: "D — Direção",
-    // Percepção → concordância
     text: "Estou crescendo em direção ao que realmente quero — não apenas respondendo à urgência do dia a dia.",
     scale: ESCALA_ACORDO,
-    weight: { D: 1 }
+    weight: { D: 1 },
+    hi: "o seu crescimento segue uma intenção, não apenas a urgência",
+    lo: "o dia a dia ainda dita o rumo mais do que a sua própria escolha"
   },
   {
     dim: "D — Direção",
-    // Percepção → concordância
     text: "Minhas decisões estratégicas são guiadas por critérios que eu defini — não pela pressão do momento.",
     scale: ESCALA_ACORDO,
-    weight: { D: 1 }
+    weight: { D: 1 },
+    hi: "você decide por critério próprio, e não pela pressão do momento",
+    lo: "as decisões importantes ainda oscilam ao sabor da urgência"
   },
   {
     dim: "D — Direção",
-    // Comportamento → frequência
     text: "Consigo recusar oportunidades que não se alinham à direção que escolhi para o meu negócio.",
     scale: ESCALA_FREQ,
-    weight: { D: 1 }
+    weight: { D: 1 },
+    hi: "você consegue dizer não ao que não pertence à sua direção",
+    lo: "ainda é difícil recusar o que aparece, mesmo fora do seu foco"
   },
 
   // ── E — Estrutura (7) ──
   {
     dim: "E — Estrutura",
-    // Maturidade estrutural → escala de autonomia
     text: "Quando fico alguns dias sem trabalhar, meu negócio continua funcionando.",
     scale: ESCALA_AUTONOMIA,
-    weight: { E: 1 }
+    weight: { E: 1 },
+    hi: "o negócio segue respirando mesmo na sua ausência",
+    lo: "o negócio desacelera assim que você se afasta por alguns dias"
   },
   {
     dim: "E — Estrutura",
-    // Comportamento → frequência
     text: "Delego tarefas sem precisar revisar cada detalhe antes da entrega.",
     scale: ESCALA_FREQ,
-    weight: { E: 1 }
+    weight: { E: 1 },
+    hi: "você delega sem reter o controle de cada detalhe",
+    lo: "a delegação ainda passa pela sua revisão de tudo — um controle invisível das entregas"
   },
   {
     dim: "E — Estrutura",
-    // Percepção → concordância
     text: "Minha rotina possui limites claros que protegem minha energia e minha capacidade de liderança.",
     scale: ESCALA_ACORDO,
-    weight: { E: 1 }
+    weight: { E: 1 },
+    hi: "há limites na sua rotina que protegem a sua energia de liderança",
+    lo: "a rotina ainda consome a energia que a sua liderança exige"
   },
   {
     dim: "E — Estrutura",
-    // Comportamento → frequência
     text: "Percebo quando estou assumindo responsabilidades que não são minhas — e consigo recuar.",
     scale: ESCALA_FREQ,
-    weight: { E: 1 }
+    weight: { E: 1 },
+    hi: "você reconhece e devolve o que não deveria ser seu",
+    lo: "você ainda recolhe para si o que deveria ser de outras pessoas"
   },
   {
     dim: "E — Estrutura",
-    // Maturidade estrutural → autonomia
     text: "Os processos do meu negócio funcionam quando eu não estou disponível.",
     scale: ESCALA_AUTONOMIA,
-    weight: { E: 1 }
+    weight: { E: 1 },
+    hi: "os processos rodam sem você no centro de cada decisão",
+    lo: "os processos ainda dependem da sua presença para acontecer na prática"
   },
   {
     dim: "E — Estrutura",
-    // Comportamento → frequência
     text: "Quando tudo acumula, identifico onde está o gargalo — sem precisar resolver tudo ao mesmo tempo.",
     scale: ESCALA_FREQ,
-    weight: { E: 1 }
+    weight: { E: 1 },
+    hi: "você enxerga o gargalo em vez de tentar abraçar tudo de uma vez",
+    lo: "sob acúmulo, a tendência é assumir tudo ao mesmo tempo"
   },
   {
     dim: "E — Estrutura",
-    // Afirmação reversa → concordância (valor invertido no cálculo)
     text: "Se eu parar por uma semana, meu negócio para junto comigo.",
     scale: ESCALA_ACORDO,
     weight: { E: 1 },
-    reverse: true
+    reverse: true,
+    hi: "o negócio se mantém de pé mesmo com uma semana sua de ausência",
+    lo: "uma semana sua de pausa hoje pararia o negócio junto com você"
   },
 
   // ── R — Resultado (5) ──
   {
     dim: "R — Resultado",
-    // Percepção → concordância
     text: "O crescimento dos últimos meses foi sustentável — sem custar minha saúde ou minha lucidez.",
     scale: ESCALA_ACORDO,
-    weight: { R: 1 }
+    weight: { R: 1 },
+    hi: "você vem crescendo sem se esgotar no processo",
+    lo: "o crescimento recente cobrou um preço da sua saúde ou da sua lucidez"
   },
   {
     dim: "R — Resultado",
-    // Percepção → concordância
     text: "Hoje consigo prever com razoável segurança os resultados financeiros dos próximos 30 dias.",
     scale: ESCALA_ACORDO,
-    weight: { R: 1 }
+    weight: { R: 1 },
+    hi: "há previsibilidade real no que entra a cada mês",
+    lo: "cada mês ainda começa com incerteza sobre o resultado"
   },
   {
     dim: "R — Resultado",
-    // Comportamento → frequência
     text: "Consigo usufruir dos resultados que construo — sem estar sempre correndo para o próximo objetivo.",
     scale: ESCALA_FREQ,
-    weight: { R: 1 }
+    weight: { R: 1 },
+    hi: "você consegue desfrutar do que constrói",
+    lo: "o resultado vem, mas o desfrute fica sempre adiado para depois"
   },
   {
     dim: "R — Resultado",
-    // Afirmação reversa → concordância (valor invertido)
     text: "O crescimento do meu negócio depende, principalmente, da minha presença constante.",
     scale: ESCALA_ACORDO,
     weight: { R: 1 },
-    reverse: true
+    reverse: true,
+    hi: "o crescimento já não depende apenas da sua presença constante",
+    lo: "o crescimento ainda repousa, sobretudo, sobre a sua presença constante"
   },
   {
     dim: "R — Resultado",
-    // Percepção → concordância
     text: "Estou expandindo com estrutura — não apenas acumulando mais responsabilidades.",
     scale: ESCALA_ACORDO,
-    weight: { R: 1 }
+    weight: { R: 1 },
+    hi: "a sua expansão acontece com estrutura, não como acúmulo",
+    lo: "a expansão ainda chega na forma de mais responsabilidade sobre você"
   }
 ];
 
 /* ══════════════════════════════════════════════════════
-   MOTOR DE PERSONALIZAÇÃO — 3 CAMADAS
-   Camada 1: Estrutura principal (Vidro / Areia / Rocha)
-   Camada 2: Dimensão mais forte + mais fraca
-   Camada 3: Leitura, forças, atenção, riscos e rec.
-        completamente personalizados por perfil
+   MOTOR DE PERSONALIZAÇÃO DER™ 2.0 — DEVOLUTIVA DINÂMICA
+   A leitura NÃO nasce da classificação (Vidro/Areia/Rocha).
+   Nasce do VETOR força→gargalo + intensidade + respostas.
+   Camada 1: força (maior score) e gargalo (menor score)
+   Camada 2: vetor de desequilíbrio (6) × intensidade (3) = 18
+             + 3 perfis de equilíbrio = 21 cenários distintos
+   Camada 3: evidências lidas das respostas individuais
+   Camada 4: contradições detectadas entre score e respostas
+   Camada 5: conclusão com os três percentuais
 ══════════════════════════════════════════════════════ */
 
-// ── helpers de label ──────────────────────────────────
-function nivelLabel(pct) {
-  if (pct >= 75) return 'alta';
-  if (pct >= 50) return 'media';
-  return 'baixa';
+// Bandas alinhadas à metodologia DER: 0–39 Baixo · 40–69 Moderado · 70–100 Alto
+function nivelLabel(pct) { if (pct >= 70) return 'alta'; if (pct >= 40) return 'media'; return 'baixa'; }
+// Classificação ABSOLUTA de maturidade — base da interpretação (precede a comparação relativa)
+function maturidade(pct) { return pct >= 70 ? 'alto' : (pct >= 40 ? 'moderado' : 'baixo'); }
+var MAT_ADJ = {  // como nomear o ESTADO de uma dimensão pelo nível absoluto
+  alto:     { D:'consolidada',  E:'consolidada',  R:'consolidado'  },
+  moderado: { D:'em formação',  E:'em formação',  R:'em formação'  },
+  baixo:    { D:'comprometida', E:'comprometida', R:'comprometido' }
+};
+function dimNome(k) { return { D:'Direção', E:'Estrutura', R:'Resultado' }[k]; }
+function seedDe(s) { return (s.D*7 + s.E*13 + s.R*17) % 9973; }
+function rotate(arr, seed, n) {
+  var out = [], L = arr ? arr.length : 0; if (!L) return out;
+  var start = seed % L;
+  for (var i = 0; i < Math.min(n, L); i++) out.push(arr[(start + i) % L]);
+  return out;
 }
-function dimNome(k) { return { D: 'Direção', E: 'Estrutura', R: 'Resultado' }[k]; }
+function sentenceCase(t) { if(!t) return t; t = t.charAt(0).toUpperCase() + t.slice(1); if(!/[.!?]$/.test(t)) t += '.'; return t; }
 
-// ── Banco de leituras por perfil ──────────────────────
-// Chave: "tipo_dimBaixa"  (tipo = vidro/areia/rocha, dimBaixa = D/E/R)
-// Fallback: "tipo"
-const LEITURAS = {
-
-  // ════ VIDRO ════
-  'vidro_D': `Você construiu um negócio real — faturou, entregou, resolveu. Mas o seu Raio-X aponta algo específico: a sua sobrecarga não vem apenas de excesso de trabalho. Ela vem de uma ausência de direção clara.\n\nSem saber para onde ir, você tende a dizer sim para tudo. Cada oportunidade parece urgente. Cada demanda parece importante. O resultado é um negócio que se espalha por frentes demais — e por isso você sustenta tudo sozinha, porque não existe critério para filtrar o que merece a sua energia.\n\nO que vem antes da estrutura, neste caso, é a direção. Antes de organizar os processos, você precisa decidir para onde esse negócio vai — e o que ele vai parar de tentar ser.`,
-
-  'vidro_E': `Você construiu um negócio real. Mas a análise do seu Raio-X revela algo que provavelmente você já sente, mesmo sem nomear: o que está te sustentando é a sua força — não a estrutura do negócio.\n\nVocê tem clareza de onde quer chegar. Sabe o que é prioridade. Decide com critério. O problema está na camada abaixo: não existem processos que funcionem sem você, não existe delegação real, não existe um negócio que respira quando você sai.\n\nO próximo passo não é trabalhar mais. É parar de ser o sistema de suporte de tudo e construir a estrutura que executa a direção que você já tem.`,
-
-  'vidro_R': `Você chegou até aqui com força, clareza e comprometimento. O Raio-X identifica que tanto a sua direção quanto a estrutura do negócio têm fundação — o que ainda falta é converter isso em resultado sustentável.\n\nO seu crescimento ainda não se traduziu em previsibilidade. Você resolve, entrega e avança — mas a sensação de que tudo pode desmoronar a qualquer momento ainda está presente. Isso indica que a operação ainda depende mais da sua disposição do que da sua estratégia.\n\nA transição que precisa acontecer é de uma líder que sustenta resultados para um negócio que produz resultados com consistência.`,
-
-  // ════ AREIA ════
-  'areia_D': `Você está em movimento — mas sem uma direção suficientemente clara, esse movimento gasta mais do que deveria.\n\nSua estrutura está se formando. Existem processos, existem tentativas de delegação, existe organização parcial. O problema é que sem uma âncora estratégica definida, cada novo projeto, cliente ou oportunidade abala o que você acabou de construir.\n\nO que vai consolidar a sua estrutura não é mais organização. É mais clareza. Quando você decide o que esse negócio é — e o que ele não é — a estrutura para de oscilar porque existe um critério que a sustenta.`,
-
-  'areia_E': `Você percebeu que crescer no improviso tem um custo. Iniciou processos, testou delegações, organizou algumas frentes. Mas a sua estrutura ainda cede sob pressão — e você sabe exatamente quando isso acontece.\n\nA sua direção está clara. Você sabe o que quer. O que ainda falta é a camada de execução: processos que funcionem sem você, delegação com critério real, uma rotina que não dependa da sua disponibilidade emocional para existir.\n\nVocê está entre dois mundos. E o próximo movimento é decidir que a estrutura não é opcional — é a condição para o crescimento que você já visualiza.`,
-
-  'areia_R': `Você tem direção. Tem estrutura se formando. O que o seu Raio-X identifica como ponto crítico é a camada de resultado: o crescimento ainda não se traduziu em previsibilidade, estabilidade financeira e capacidade de expansão consciente.\n\nIsso significa que o trabalho está sendo feito, mas o retorno ainda não está consolidado. Você entrega, resolve, avança — mas a segurança de que o negócio vai continuar crescendo ainda depende do seu esforço constante, não da sua estratégia.\n\nO próximo passo é fechar o ciclo: transformar o que você já construiu em um sistema que gera resultado com consistência — não apenas quando você está no seu melhor.`,
-
-  // ════ ROCHA ════
-  'rocha_D': `Você construiu algo que se sustenta. O seu negócio tem estrutura, tem processos, tem resultado. O que o seu Raio-X identifica como próximo movimento é um refinamento de direção: para onde esse negócio vai nos próximos dois anos?\n\nVocê tem a base. O que ainda não está totalmente definido é a visão de expansão — qual posicionamento, qual mercado, qual autoridade você quer construir a partir do que já existe.\n\nSem essa clareza, a estrutura se mantém, mas não avança. E você já passou da fase de construção. Está na fase de escolha.`,
-
-  'rocha_E': `Você chegou em um ponto que a maioria das líderes ainda não atingiu: um negócio com estrutura real, que não colapsa na sua ausência e que cresce com mais consistência do que depende da sua presença.\n\nO que o seu Raio-X identifica agora é uma oportunidade de refinamento estrutural. Existem camadas do negócio que ainda funcionam mais por força da sua liderança do que por processos autônomos. E em alguns pontos, a delegação ainda acontece por confiança — não por critério documentado.\n\nIsso não compromete o que você construiu. Mas vai limitar o próximo nível de expansão se não for endereçado antes de escalar.`,
-
-  'rocha_R': `Sua estrutura está consolidada. Você lidera com clareza, delega com critério, e o negócio funciona com uma consistência que pouquíssimas líderes constroem de verdade.\n\nO que o Raio-X identifica agora é um único ponto de atenção: os resultados ainda não refletem completamente o tamanho do que você construiu. Seja por posicionamento, por visibilidade ou por uma oferta que ainda não está calibrada para o seu nível de autoridade — existe uma lacuna entre o que você entrega e o que o mercado reconhece.\n\nO próximo capítulo não é construir mais. É garantir que o que você já construiu seja visto, reconhecido e remunerado no nível que corresponde à sua estrutura.`
+// ── Frases de FORÇA (abertura) por dimensão e nível ──
+var FORCA_FRASE = {
+  D: { alta:"Você sabe aonde quer chegar e decide com critério — clareza é o seu ativo mais forte.",
+       media:"Você tem uma noção razoável de prioridade, ainda que ela oscile sob pressão.",
+       baixa:"Mesmo sem clareza total, é a sua direção que ainda puxa o negócio para frente." },
+  E: { alta:"A sua operação se sustenta com critério e não depende da sua presença em cada detalhe.",
+       media:"Existe organização em formação — processos que já funcionam, ao menos em parte.",
+       baixa:"É a sua presença e o seu comprometimento que seguram a operação de pé." },
+  R: { alta:"Você transforma decisão em resultado com consistência e alguma previsibilidade.",
+       media:"Você entrega resultado real, mesmo sem a estrutura totalmente consolidada.",
+       baixa:"Há capacidade de entrega aqui — o resultado está represado, não ausente." }
 };
 
-// Fallback genérico por tipo
-const LEITURAS_BASE = {
-  vidro: `Você construiu um negócio real. Faturou, entregou, resolveu. Mas a análise do seu Raio-X revela algo que provavelmente você já sente, mesmo sem nomear: a sua estrutura de crescimento ainda depende, de forma excessiva, da sua presença constante.\n\nVocê e o motor do negócio se tornaram a mesma coisa. Quando você para — por cansaço, doença ou descanso — o movimento desacelera ou para completamente. Isso não é fraqueza. É estrutura insuficiente para o tamanho do que você já construiu.\n\nO crescimento que você quer está do outro lado de uma reorganização estrutural — não de mais esforço.`,
-
-  areia: `Você percebeu que crescer no improviso tem um custo. Iniciou processos, testou delegações, organizou algumas frentes. Mas a sua estrutura ainda oscila — funciona bem em períodos de estabilidade e cede sob pressão ou volume.\n\nVocê está entre dois mundos: já não é quem sustentava tudo sozinha sem questionar, mas ainda não chegou em um negócio que funciona com consistência sem a sua presença constante.\n\nA boa notícia: você já tem o mais difícil — consciência. O que falta agora é consolidar o que você já iniciou em processos que não dependam do seu estado emocional nem da sua disponibilidade semanal.`,
-
-  rocha: `Sua avaliação revela uma líder que aprendeu — provavelmente da forma mais difícil — que crescimento sem estrutura tem um preço alto. E você decidiu não pagar esse preço indefinidamente.\n\nVocê criou processos. Delegou com critério. Definiu o que é seu e o que não é. O negócio funciona com independência real da sua presença diária. Isso é incomum. É construído. É resultado de decisões que a maioria ainda não tomou.\n\nO que se abre agora não é mais reorganização — é expansão com intenção.`
+// ── Frases de GARGALO por dimensão e nível ──
+var GARGALO_FRASE = {
+  D: { baixa:"Falta um norte que organize as decisões e filtre o que merece a sua energia.",
+       media:"A direção existe, mas ainda não está firme o bastante para dar foco ao conjunto.",
+       alta:"Mesmo sendo o seu ponto mais baixo, a direção já é sólida — aqui o ajuste é fino." },
+  E: { baixa:"A operação ainda passa por você em quase tudo — não há estrutura que caminhe sozinha.",
+       media:"Os processos existem, mas ainda dependem da sua presença para funcionar na prática.",
+       alta:"Mesmo no ponto mais baixo, a sua estrutura já sustenta — resta apenas refiná-la." },
+  R: { baixa:"O resultado ainda não se converteu em previsibilidade nem em desfrute.",
+       media:"O resultado aparece, mas de forma instável — meses bons seguidos de meses de aperto.",
+       alta:"Mesmo sendo o seu ponto mais baixo, o resultado já é forte — o ajuste é de escala." }
 };
 
-// ── Banco de itens por dimensão e nível ──────────────
-const FORCAS_BANCO = {
-  D_alta: ["Clareza estratégica consolidada — você sabe para onde vai e por quê", "Decisões guiadas por critério próprio, mesmo quando a pressão aumenta", "Foco protegido: você consegue dizer não ao que não pertence ao seu rumo"],
-  D_media: ["Percepção cada vez mais nítida do que de fato move o seu negócio", "Boa leitura de prioridades quando você reserva tempo para pensar", "Critérios de decisão começando a se firmar a partir da sua experiência"],
-  D_baixa: ["Coragem de avançar mesmo antes de ter todas as respostas", "Sensibilidade para perceber quando o rumo precisa ser recalibrado", "Disposição para rever o caminho antes de escalar o que não serve"],
-  E_alta: ["Operação que se mantém de pé com ou sem a sua presença diária", "Delegação feita com critério — responsabilidade real, não só repasse de tarefa", "Processos que seguram o negócio mesmo nas suas semanas mais ausentes"],
-  E_media: ["Primeiras engrenagens de organização já girando, ainda que parciais", "Capacidade de entregar mesmo quando o cenário fica instável", "Abertura honesta para rever como o negócio funciona por dentro"],
-  E_baixa: ["Enorme capacidade de execução e entrega sob pressão", "Comprometimento que sustenta a confiança da equipe e dos clientes", "Presença que segura a operação nos momentos decisivos"],
-  R_alta: ["Crescimento que se sustenta sem cobrar a sua saúde ou a sua lucidez", "Previsibilidade financeira: você enxerga o que entra e planeja a partir disso", "Espaço para usufruir do que constrói, sem viver atrás do próximo alvo"],
-  R_media: ["Resultados concretos entregues mesmo sem tudo estar consolidado", "Faturamento que se mantém mesmo nos meses mais adversos", "Sinais de previsibilidade surgindo: alguns meses já são mais estáveis"],
-  R_baixa: ["Potencial de resultado evidente — o crescimento está represado, não ausente", "Energia de sobra para transformar esforço em retorno consistente", "Consciência de que outro patamar de resultado pede outra estrutura"]
+// ── VETORES força→gargalo (núcleo do diagnóstico) ──
+var VETORES = {
+  'D-E': { nucleo:"A sua clareza de direção já ultrapassou a estrutura que deveria sustentá-la. Você enxerga o caminho — o que falta é uma operação que ande sem depender da sua presença.",
+           risco:"o crescimento segue apoiado no seu esforço e na centralização, e isso impõe um teto à expansão",
+           prioridade:"Estrutura",
+           recos:["Mapeie quais decisões só passam por você e defina critérios para que outras pessoas as tomem","Documente um processo de cada vez, começando pelo que mais consome a sua presença","Trate a estrutura como condição do próximo nível — não como algo para depois"] },
+  'D-R': { nucleo:"Você tem clareza de rota, mas ela ainda não virou resultado consistente. A direção está dada; falta convertê-la em movimento de mercado.",
+           risco:"a clareza corre o risco de virar preparação sem fim — organizar para adiar a exposição ao mercado",
+           prioridade:"Resultado",
+           recos:["Direcione energia para o comercial e o posicionamento, não para mais planejamento","Revise a sua oferta principal: ela reflete o que você quer vender e para quem?","Defina uma meta de resultado para o trimestre e proteja a agenda para persegui-la"] },
+  'E-D': { nucleo:"Você construiu uma operação organizada que ainda não escolheu para onde apontar. A máquina funciona; falta o norte que dá sentido ao movimento.",
+           risco:"uma estrutura eficiente que cresce sem direção pode crescer para o lado errado",
+           prioridade:"Direção",
+           recos:["Defina onde concentrar a força nos próximos 12 meses — e o que vai deixar de fazer","Crie um critério único de decisão para avaliar toda nova oportunidade","Use a estrutura que já existe como vantagem para executar a direção escolhida mais rápido"] },
+  'E-R': { nucleo:"A sua base está pronta e entrega menos do que poderia. A estrutura sustenta mais do que o resultado vem extraindo dela.",
+           risco:"capacidade instalada subutilizada — uma operação cara demais para o retorno que gera hoje",
+           prioridade:"Resultado",
+           recos:["Ative comercialmente o que a estrutura já é capaz de sustentar","Revise a precificação: você cobra pelo valor entregue ou pelo tempo gasto?","Considere formatos de oferta que multipliquem o resultado sem multiplicar o seu tempo"] },
+  'R-D': { nucleo:"Você entrega com força, mas sem uma direção que torne o resultado repetível com intenção. Há tração — falta rota.",
+           risco:"o resultado depende de picos e de esforço, não de uma estratégia que se sustente sozinha",
+           prioridade:"Direção",
+           recos:["Transforme a sua intuição de prioridade em critérios claros de decisão","Escolha uma frente principal e proteja-a das oportunidades que dispersam","Dê intenção ao resultado: defina o que você quer que ele construa no longo prazo"] },
+  'R-E': { nucleo:"Você gera resultado — mas ele se apoia em você, não na estrutura. O que sustenta o crescimento hoje é a sua energia pessoal.",
+           risco:"exaustão da líder e fragilidade sob volume — o que funciona nos bons períodos cede quando o ritmo aumenta",
+           prioridade:"Estrutura",
+           recos:["Use o resultado já conquistado como argumento para investir em estrutura — quem entrega tem autoridade para organizar","Construa processos que protejam o resultado da sua presença constante","Delegue com critério documentado, e não apenas por confiança"] }
 };
 
-const ATENCAO_BANCO = {
-  D_alta: ["Clareza forte pode virar rigidez — algumas oportunidades fora do plano ainda merecem ser avaliadas", "Toda rota definida precisa de revisão periódica para acompanhar o tamanho do negócio"],
-  D_media: ["Suas decisões ainda oscilam entre o critério que você definiu e a urgência do dia", "Falta um filtro firme: nem toda oportunidade que aparece merece a sua energia"],
-  D_baixa: ["Sem um critério estratégico claro, cada escolha vira uma decisão do zero", "O foco se dispersa porque ainda não está definido o que merece prioridade", "Recusar o que não combina fica difícil enquanto não está claro o que combina"],
-  E_alta: ["A estrutura que te protege pode virar zona de conforto se não for desafiada", "O próximo salto vai exigir camadas operacionais que o negócio ainda não testou"],
-  E_media: ["Os processos existem no papel, mas ainda passam por você para acontecer", "A delegação é parcial: a tarefa sai, mas o controle invisível continua com você"],
-  E_baixa: ["As decisões se concentram em você — quase tudo passa pelas suas mãos", "Falta uma operação que ande sozinha quando você não está disponível", "A tendência é assumir o que não foi entregue, em vez de investigar a causa"],
-  R_alta: ["O seu posicionamento talvez ainda não traduza o tamanho do que você construiu", "A expansão pode estar contida por visibilidade, não por capacidade"],
-  R_media: ["O crescimento é real, mas instável — meses fortes seguidos de meses de aperto", "O faturamento ainda responde à sua intensidade, não à estrutura do negócio"],
-  R_baixa: ["Falta previsibilidade: cada mês parece recomeçar do zero", "Aproveitar os resultados é difícil enquanto a sensação de insegurança persiste", "O esforço ainda não se converte em expansão consciente"]
+var TIERS = {
+  leve:"Por enquanto, esse desequilíbrio é sutil — uma inclinação, não uma fratura. É o momento mais barato de corrigir, antes que o crescimento o amplifique.",
+  moderado:"Esse desequilíbrio já é visível e começa a cobrar um preço em energia e consistência.",
+  acentuado:"Esse desequilíbrio é acentuado — e é provável que você já sinta o custo dele no dia a dia. Endereçá-lo deixou de ser opcional."
 };
 
-const RISCOS_BANCO = {
-  D_baixa: ["Sem um filtro de decisão, qualquer demanda parece urgente e tudo disputa a sua atenção", "Um negócio que avança em todas as direções ao mesmo tempo — e, por isso, não consolida nenhuma"],
-  E_baixa: ["Exaustão silenciosa que se acumula e só aparece quando já cobrou um preço", "Fragilidade operacional: qualquer imprevisto sacode o negócio inteiro", "Equipe que não amadurece em autonomia porque você está sempre no centro resolvendo"],
-  R_baixa: ["Crescimento limitado ao teto da sua disponibilidade pessoal", "Dificuldade de escalar quando o resultado depende da sua energia, não do sistema"],
-  D_media: ["Oscilação de rota: fases de clareza seguidas de períodos de dispersão"],
-  E_media: ["Estrutura que segura nos bons momentos e cede quando o volume aperta"],
-  R_media: ["Instabilidade financeira intermitente que trava qualquer plano de longo prazo"],
-  D_alta: ["Excesso de foco: boas oportunidades podem ser descartadas por rigidez de rota"],
-  E_alta: ["Expansão prematura: a estrutura de hoje sustenta este nível, mas talvez não o próximo"],
-  R_alta: ["Submonetização: o resultado existe, mas ainda não reflete o valor que você entrega"]
+var EQUILIBRIO = {
+  alta:"As suas três dimensões aparecem praticamente no mesmo nível de maturidade — e num patamar consolidado. Isso é raro: você não está mais construindo o básico, e sim em condição de decidir, com intenção, o tamanho do próximo ciclo.",
+  media:"As suas três dimensões aparecem praticamente no mesmo nível de maturidade, todas em patamar moderado. Há fundamentos importantes nas três — porém ainda insuficientes para sustentar um crescimento consistente, e nenhuma delas funciona hoje como força consolidada.",
+  baixa:"As suas três dimensões aparecem no mesmo nível — e todas ainda comprometidas. Nenhuma sustenta o crescimento neste momento, e reconhecer isso é o que torna o ponto de partida honesto: o caminho está limpo para construir na ordem certa, começando pela Direção."
 };
 
-const RECOMENDACAO_BANCO = {
-  D_baixa: [
-    "Antes de abrir qualquer nova frente, responda em uma frase: para onde este negócio vai nos próximos 12 meses?",
-    "Defina uma única pergunta de filtro que você fará a toda nova oportunidade antes de aceitá-la",
-    "Escolha o que o negócio vai deixar de tentar ser para se tornar excelente no que realmente é"
-  ],
-  E_baixa: [
-    "Liste as decisões que hoje só passam por você e pergunte a cada uma: isso precisa mesmo ser você?",
-    "A cada mês, transforme um processo em protocolo que outra pessoa consiga executar sem a sua presença",
-    "Trate a delegação como construção, não como perda de controle — é ela que devolve o seu descanso"
-  ],
-  R_baixa: [
-    "Monte um painel financeiro mensal simples: o que entrou, o que saiu e para onde aponta a tendência",
-    "Concentre energia nos produtos de maior margem antes de lançar qualquer oferta nova",
-    "Desenhe uma fonte de receita que não dependa da sua intensidade — recorrência, retainer ou programa"
-  ],
-  D_media: [
-    "Releia a sua oferta principal: ela ainda traduz exatamente o que você quer entregar?",
-    "Eleja três prioridades inegociáveis para o trimestre e proteja a agenda em torno delas"
-  ],
-  E_media: [
-    "Consolide o que já funciona antes de abrir novas frentes ou produtos",
-    "Documente agora os critérios que permitem que outra pessoa decida no seu lugar"
-  ],
-  R_media: [
-    "Invista em posicionamento: clareza externa começa a atrair clientes melhores e mais alinhados",
-    "Revise a sua precificação — você cobra pelo valor que entrega ou pelo tempo que gasta?"
-  ],
-  D_alta: [
-    "Use a sua clareza para checar se o mercado realmente enxerga o que você já construiu",
-    "O próximo nível de direção é escolher onde concentrar autoridade, não apenas o que fazer"
-  ],
-  E_alta: [
-    "Documente os processos que ainda dependem do seu julgamento — é ali que mora o próximo nível de autonomia",
-    "Mapeie quais frentes escalam com a estrutura atual antes de criar novas"
-  ],
-  R_alta: [
-    "O próximo movimento é expandir autoridade e posicionamento premium, não acumular mais trabalho",
-    "Busque formatos de oferta que multipliquem o seu impacto sem multiplicar o seu tempo"
-  ]
+// Variações alternativas (escolhidas pelo seed) — mais nuance no núcleo
+var TIERS_ALT = {
+  leve:"Por ora é só uma inclinação, não uma fratura — e é exatamente por isso que agora é a hora mais barata de corrigir.",
+  moderado:"Esse desnível já aparece no dia a dia e começa a custar consistência e energia.",
+  acentuado:"É um desnível grande — daqueles que você provavelmente já sente no corpo da rotina. Não dá mais para deixar para depois."
+};
+var EQUILIBRIO_ALT = {
+  alta:"Os três pilares estão no mesmo nível de maturidade e se sustentam em conjunto — uma base sólida. A partir daqui, o jogo deixa de ser construir e passa a ser escolher até onde levar.",
+  media:"Os três pilares caminham no mesmo nível, todos em terreno moderado. São fundamentos reais, mas ainda não consolidados — antes de alavancar, é preciso firmar a base.",
+  baixa:"Os três pilares estão no mesmo nível e ainda em formação. Nenhum sustenta o crescimento sozinho hoje; o terreno está limpo para construir na sequência certa, começando pela Direção."
+};
+var NUCLEO_FECHO = [
+  " Não é falta de capacidade — é uma questão de onde a sua energia está sendo investida.",
+  " O ponto não é fazer mais; é redistribuir o peso para o lugar certo.",
+  " Reconhecer isso já muda a forma como você decide o próximo movimento."
+];
+
+// Cláusula direcional para aberturas equilibradas — dá identidade à primeira impressão
+// mesmo quando as dimensões estão próximas (resolve aberturas repetidas).
+var ABERTURA_LIDER_LEVE = {
+  D:"Ainda assim, é a Direção que desponta de leve à frente — a sua visão tende a correr na dianteira da estrutura que deveria sustentá-la.",
+  E:"Ainda assim, é a Estrutura que desponta de leve à frente — há organização em formação, à espera de uma direção e de um resultado da mesma altura.",
+  R:"Ainda assim, é o Resultado que desponta de leve à frente — existe capacidade real de gerar crescimento, mas ainda sem a sustentação que o torne consistente."
 };
 
-// ── Subtítulos por perfil ─────────────────────────────
-const SUBTITULOS = {
-  vidro: "Você chegou longe sustentando tudo sozinha. Essa é a sua maior força — e o seu maior risco.",
-  areia: "Você já iniciou o movimento certo. A estrutura existe, mas ainda oscila. O que falta agora é consolidação.",
-  rocha: "Você construiu algo que se sustenta. Agora a pergunta certa é: até onde você quer ir?"
+// ── Bancos dos blocos (forças, atenção, riscos auxiliares) ──
+var FORCAS_BANCO = {
+  D_alta:["Clareza estratégica consolidada — você sabe para onde vai e por quê","Capacidade de decidir com critério mesmo sob pressão","Foco real: consegue dizer não ao que não pertence à sua direção"],
+  D_media:["Consciência crescente sobre o que realmente importa no negócio","Capacidade de identificar prioridades quando reserva um tempo para pensar"],
+  D_baixa:["Disposição de crescer — mesmo sem clareza total, você avança","Abertura para questionar o rumo antes de escalar o que não serve"],
+  E_alta:["Estrutura que funciona com ou sem a sua presença constante","Delegação real com critério — não apenas transferência de tarefas","Previsibilidade: o negócio funciona em dias bons e em dias difíceis"],
+  E_media:["Início de organização estrutural — existem processos, mesmo que parciais","Capacidade de executar mesmo em cenários de instabilidade"],
+  E_baixa:["Alta capacidade de execução pessoal e entrega sob pressão","Comprometimento real — você resolve mesmo quando não deveria ser você"],
+  R_alta:["Crescimento sustentável: resultados consistentes sem custar saúde ou lucidez","Capacidade de usufruir do que constrói, sem viver só para o próximo objetivo","Resultado como consequência da estrutura, não do esforço diário"],
+  R_media:["Resultados reais entregues mesmo sem estrutura totalmente consolidada","Capacidade de gerar faturamento mesmo em condições adversas"],
+  R_baixa:["Potencial de resultado visível — o crescimento está represado, não ausente","Consciência de que resultado sustentável exige uma estrutura diferente da atual"]
+};
+var ATENCAO_BANCO = {
+  D_alta:["Clareza pode gerar rigidez — avalie oportunidades fora do plano que ainda assim mereçam atenção"],
+  D_media:["Decisões estratégicas ainda oscilam entre critério e urgência do momento","Prioridades que se multiplicam e disputam a mesma energia"],
+  D_baixa:["Ausência de um critério claro para decidir o que entra e o que fica de fora","Tendência a crescer em todas as direções ao mesmo tempo, sem foco definido"],
+  E_alta:["A estrutura pode virar zona de conforto em vez de plataforma de expansão"],
+  E_media:["Processos existem no papel mas ainda dependem de você para funcionar na prática","Delegação parcial: você transfere tarefas mas mantém o controle invisível das entregas"],
+  E_baixa:["Centralização excessiva — você está no centro de quase todas as decisões","Ausência de processos que funcionem sem a sua disponibilidade"],
+  R_alta:["Posicionamento pode não refletir o tamanho real do que você já construiu"],
+  R_media:["Crescimento real, mas instável — meses bons seguidos de meses de pressão","Faturamento ainda atrelado à sua intensidade de trabalho, não à estrutura"],
+  R_baixa:["Ausência de previsibilidade financeira — cada mês parece recomeçar do zero","Dificuldade de usufruir do resultado porque a insegurança persiste"]
+};
+var RISCOS_BANCO = {
+  D_baixa:["Cada oportunidade parece urgente porque não existe filtro estratégico definido"],
+  D_media:["Oscilação estratégica: períodos de clareza seguidos de dispersão"],
+  D_alta:["Excesso de foco pode descartar oportunidades estratégicas por rigidez"],
+  E_baixa:["Vulnerabilidade total: qualquer imprevisto afeta toda a operação","Equipe que não desenvolve autonomia porque você está sempre no centro"],
+  E_media:["Estrutura frágil sob pressão: funciona nos bons períodos e cede quando o volume aumenta"],
+  E_alta:["Expansão prematura: a estrutura de hoje pode não sustentar o próximo nível"],
+  R_baixa:["Crescimento limitado ao teto da sua disponibilidade pessoal","Dificuldade de escalar porque o resultado depende da sua energia, não do sistema"],
+  R_media:["Instabilidade financeira intermitente que impede o planejamento de longo prazo"],
+  R_alta:["Submonetização: o resultado existe mas pode não refletir o valor real entregue"]
+};
+var SUBTITULOS = {
+  vidro:"Você chegou longe sustentando tudo sozinha. Essa é a sua maior força — e o seu maior risco.",
+  areia:"Você já iniciou o movimento certo. A estrutura existe, mas ainda oscila. O que falta agora é consolidação.",
+  rocha:"Você construiu algo que se sustenta. Agora a pergunta certa é: até onde você quer ir?"
 };
 
-// ── CTA DINÂMICO — gerado por combinação de pilares ──
-// Chave: "forte_fraco"  ex: "D_E", "E_R", "R_D", "D_baixo" etc.
-// Retorna { title, body, conexao }
-function gerarCTA(tipo, dimForte, dimBaixa, nForte, nBaixa, scores) {
-  var nomeF = dimNome(dimForte);
-  var nomeB = dimNome(dimBaixa);
+// ══ EVIDÊNCIAS lidas das respostas individuais ══
+function coletarEvidencias(dimForte, dimBaixa) {
+  var altos = [], baixos = [];
+  if (typeof answers === 'undefined' || typeof questions === 'undefined') return { forte:'', fraco:'' };
+  questions.forEach(function(q, i) {
+    if (answers[i] === null || answers[i] === undefined) return;
+    var raw = q.scale[answers[i]].value;
+    var ef  = q.reverse ? (6 - raw) : raw;
+    var d = q.weight.D ? 'D' : (q.weight.E ? 'E' : 'R');
+    if (ef >= 4 && q.hi) altos.push({ dim:d, ef:ef, txt:q.hi });
+    if (ef <= 2 && q.lo) baixos.push({ dim:d, ef:ef, txt:q.lo });
+  });
+  function escolher(lista, pref, desc) {
+    if (!lista.length) return '';
+    var f = lista.filter(function(x){ return x.dim === pref; });
+    var base = f.length ? f : lista;
+    base.sort(function(a,b){ return desc ? b.ef-a.ef : a.ef-b.ef; });
+    return base[0].txt;
+  }
+  return { forte:escolher(altos, dimForte, true), fraco:escolher(baixos, dimBaixa, false) };
+}
 
-  // ── Conexão entre pilares (como o forte apoia o fraco)
+// ══ CONTRADIÇÕES: score forte que a resposta individual desmente ══
+function detectarContradicao(scores, dimForte, dimBaixa, evFraco) {
+  if (typeof answers === 'undefined' || typeof questions === 'undefined') return '';
+  var itens = [];
+  questions.forEach(function(q, i) {
+    if (answers[i] === null || answers[i] === undefined) return;
+    var raw = q.scale[answers[i]].value;
+    var ef  = q.reverse ? (6 - raw) : raw;
+    var d = q.weight.D ? 'D' : (q.weight.E ? 'E' : 'R');
+    if (q.lo === evFraco) return; // evita repetir a frase já usada como evidência
+    itens.push({ dim:d, ef:ef, lo:q.lo, reverse:!!q.reverse });
+  });
+  // Só há contradição real quando a dimensão em questão de fato aparece forte
+  // nos números — caso contrário, uma resposta baixa apenas confirma a fragilidade.
+  // 1) item de alavancagem/autonomia baixo numa dimensão que pontua bem (e não é o gargalo)
+  var alav = itens.filter(function(x){
+    return x.reverse && x.ef <= 2 && x.dim !== dimBaixa && nivelLabel(scores[x.dim]) !== 'baixa';
+  });
+  if (alav.length) return alav[0].lo + ' — algo que destoa do que os números dessa dimensão sugerem';
+  // 2) dimensão-força aparece alta, mas um item dela foi respondido como frágil
+  if (nivelLabel(scores[dimForte]) === 'alta') {
+    var doForte = itens.filter(function(x){ return x.dim === dimForte && x.ef <= 2; });
+    if (doForte.length) {
+      doForte.sort(function(a,b){ return a.ef-b.ef; });
+      return 'ainda que ' + dimNome(dimForte) + ' apareça como a sua maior força, ' + doForte[0].lo;
+    }
+  }
+  return '';
+}
+
+// ══ CTA — Próximo Passo / Consultoria Estratégica DER™ ══
+// Estágio por ESTRUTURA: Vidro→reconstruir base · Areia→consolidar · Rocha→escalar
+var CTA_STAGE = {
+  vidro: 'O seu momento agora é de reconstrução de base. Não se trata de fazer mais, e sim de erguer o alicerce que ainda não existe — porque, sem ele, cada novo crescimento volta a pesar diretamente sobre você.',
+  areia: 'O seu momento agora é de consolidação. A base já começou a se formar; o trabalho é firmar o que ainda oscila, para que o resultado deixe de depender da sua intensidade e passe a se apoiar na estrutura.',
+  rocha: 'O seu momento agora é de escala. A sustentação já está de pé — o próximo capítulo não é reorganizar, é expandir com intenção: posicionamento de autoridade, ticket e alcance.'
+};
+// Recorte por VETOR força→gargalo (personaliza dentro do estágio)
+var CTA_INSIGHT = {
+  'D-E':'No seu caso, a visão já existe; o que falta é uma estrutura capaz de executá-la sem depender da sua presença.',
+  'D-R':'No seu caso, a clareza precisa virar resultado consistente — previsibilidade real, e não mais planejamento.',
+  'E-D':'No seu caso, a estrutura existe; falta a direção que decide para onde ela deve trabalhar.',
+  'E-R':'No seu caso, a capacidade instalada precisa virar resultado — ativar comercialmente o que a estrutura já sustenta.',
+  'R-D':'No seu caso, o resultado já vem, mas sem uma direção que o torne repetível com intenção.',
+  'R-E':'No seu caso, o resultado ainda se apoia em você; a estrutura precisa assumir o peso que hoje é todo seu.'
+};
+var CTA_TITULOS = {
+  vidro:["Antes de crescer mais, é a base que precisa ser refeita.","O que te trouxe até aqui foi esforço — o próximo nível pede estrutura.","Reconstruir a base não é recuar: é o que torna o crescimento sustentável."],
+  areia:["Você já começou o movimento certo. Agora é hora de consolidar.","O que falta não é recomeçar — é firmar o que já existe.","Consolidar é o que transforma o seu esforço em estrutura."],
+  rocha:["Você construiu o que poucas líderes constroem. A pergunta agora é até onde escalar.","A base está de pé — o próximo capítulo é expansão com intenção.","De sustentar para escalar: o seu próximo nível é de ambição, não de reparo."]
+};
+function gerarCTA(tipo, dimForte, dimBaixa, scores) {
+  var ponte = ' Na Consultoria Estratégica DER™, Ana Rosa dos Santos e Luana Souza analisam o seu diagnóstico, identificam a origem desse padrão e constroem com você um plano de ação alinhado ao momento atual do seu negócio.';
   var conexao = {
-    'D': 'Use a clareza que você já tem para construir processos, limites e critérios de delegação — a visão precisa de estrutura para se tornar movimento.',
-    'E': 'Use a capacidade de organização que você construiu para criar mais previsibilidade nos seus resultados — estrutura sem resultado é potencial represado.',
-    'R': 'Use os resultados já conquistados como argumento para investir no fortalecimento da sua estrutura — quem entrega tem autoridade para organizar.'
+    'D':'Use a clareza que você já tem para construir processos, limites e critérios de delegação — a visão precisa de estrutura para virar movimento.',
+    'E':'Use a capacidade de organização que você construiu para gerar mais previsibilidade nos resultados — estrutura sem resultado é potencial represado.',
+    'R':'Use os resultados já conquistados como argumento para fortalecer a sua estrutura — quem entrega tem autoridade para organizar.'
   }[dimForte] || '';
-
-  // ── Título e corpo por combinação específica ──────────────
-  var combos = {
-
-    // Direção forte
-    'D_E': {
-      title: 'Você tem a visão. O que falta é a estrutura que a executa.',
-      body:  'Você possui clareza sobre onde quer chegar — e isso é mais raro do que parece. Seu desafio não está na visão. Está em construir uma estrutura compatível com ela. Sem isso, a sua liderança vai continuar sustentando crescimento através de esforço e centralização. A prioridade é transformar clareza em sustentação real.'
-    },
-    'D_R': {
-      title: 'Clareza existe. Agora ela precisa se converter em resultado consistente.',
-      body:  'Você sabe para onde vai e tem processos que sustentam o movimento. O que ainda falta é fechar o ciclo: transformar capacidade e clareza em um faturamento mais previsível e uma expansão que você consiga planejar — não apenas executar.'
-    },
-
-    // Estrutura forte
-    'E_D': {
-      title: 'Sua estrutura está pronta. Ela está esperando por uma direção clara.',
-      body:  'Você construiu bases sólidas — processos, delegação, organização. O problema é que, sem uma direção estratégica definida, essa estrutura rende menos do que poderia, porque falta um eixo que a oriente. O próximo passo é decidir para onde o negócio vai — e usar o que você já construiu para chegar lá com mais velocidade.'
-    },
-    'E_R': {
-      title: 'Você tem estrutura. Agora é hora de transformá-la em resultado previsível.',
-      body:  'Sua capacidade de organização e sustentação já existe. O próximo movimento não é estruturar mais. É utilizar essa estrutura para gerar resultados mais consistentes e previsíveis. A oportunidade está em transformar capacidade instalada em expansão estratégica.'
-    },
-
-    // Resultado forte
-    'R_E': {
-      title: 'Você gera resultado. Mas sua estrutura pode não estar acompanhando.',
-      body:  'Os números mostram que você tem capacidade real de crescimento. Existe um alerta importante, porém: sua estrutura atual pode não estar acompanhando a velocidade desse crescimento. Se não for endereçado agora, o resultado vai continuar dependendo exclusivamente do seu esforço — e isso tem um teto.'
-    },
-    'R_D': {
-      title: 'Resultado existe. Direção vai determinar até onde ele vai.',
-      body:  'Você entrega. Cresce. Sustenta. O que o seu Raio-X aponta é que esse crescimento ainda não tem uma direção suficientemente clara para definir quais resultados você quer priorizar nos próximos 12 meses. Sem isso, o crescimento continua, mas disperso e difícil de capitalizar.'
-    }
-  };
-
-  // Fallback por pilar mais fraco
-  var fallbacks = {
-    'D': {
-      title: 'Antes de acelerar, é preciso definir para onde.',
-      body:  'Quando a direção não está bem definida, a tendência é aumentar o volume de trabalho sem necessariamente aumentar a consistência dos resultados. Sua prioridade estratégica agora é clareza: decidir com mais precisão para executar com mais segurança — e deixar de dispersar energia em tudo de uma vez.'
-    },
-    'E': {
-      title: 'Crescimento sem estrutura chega a um teto — e você já está perto dele.',
-      body:  'Você tem visão e resultado. O que ainda falta é a camada de execução: processos que funcionem sem você, delegação com critério real, uma operação que respira mesmo quando você está indisponível. Sem isso, você vai continuar sendo o ponto de apoio de cada tarefa — e esse modelo não escala.'
-    },
-    'R': {
-      title: 'Estrutura e direção existem. Agora elas precisam gerar resultado consistente.',
-      body:  'Você tem clareza e organização. O próximo movimento é fechar o ciclo: transformar o que você já construiu em previsibilidade financeira e expansão consciente. Resultado sustentável não é consequência de mais trabalho — é consequência de uma estrutura que já sabe o que produzir e para quem.'
-    }
-  };
-
-  // Ajuste fino por nível do pilar forte (rocha com tudo alto → mensagem de expansão)
-  var isRochaAlto = tipo === 'rocha' && scores.D >= 70 && scores.E >= 70 && scores.R >= 70;
-  if (isRochaAlto) {
-    return {
-      title: 'Você construiu algo que pouquíssimas líderes constroem. O próximo capítulo é expansão.',
-      body:  'Direção, estrutura e resultado estão alinhados. O que se abre agora não é reorganização — é posicionamento de autoridade, expansão de ticket e ecossistema de resultado. O Método DER(tm) existe exatamente para líderes que chegaram até aqui e querem crescer sem reconstruir tudo do zero.',
-      conexao: 'Use os três pilares juntos como base para o próximo nível: mais visibilidade, maior ticket médio e expansão com intencionalidade.'
-    };
+  var stage = CTA_STAGE[tipo] || CTA_STAGE.areia;
+  // Coerência metodológica: Rocha (total alto) com um pilar ainda <70% não é escala pura
+  if (tipo === 'rocha' && !(scores.D >= 70 && scores.E >= 70 && scores.R >= 70)) {
+    stage = 'O seu momento aponta para a escala — com uma ressalva que define a ordem: elevar ' + dimNome(dimBaixa) +
+            ' ao nível das demais é o que vai sustentar a expansão sem reabrir fragilidades sob pressão.';
   }
-
-  var chave = dimForte + '_' + dimBaixa;
-  var dados  = combos[chave] || fallbacks[dimBaixa] || fallbacks['E'];
-
-  return {
-    title:   dados.title,
-    body:    dados.body,
-    conexao: conexao
-  };
+  var insight = CTA_INSIGHT[dimForte + '-' + dimBaixa] || '';
+  return { body: stage + (insight ? ' ' + insight : '') + ponte, conexao: conexao };
 }
 
-// ── Motor principal de geração de resultado ───────────
+/* ══════════════════════════════════════════════════════
+   CAMADA DA LÍDER — leitura emocional, comportamental e de
+   sustentação. Tudo em texto puro (compatível com PDF).
+══════════════════════════════════════════════════════ */
+var IDX = { clareza:0, decide:1, intencao:2, criterio:3, recusa:4,
+            ausencia:5, delega:6, limites:7, devolve:8, processos:9, gargalo:10, paraSemana:11,
+            sustentavel:12, previsib:13, desfrute:14, presenca:15, expansao:16 };
+
+function efScores() {
+  var ef = [];
+  if (typeof answers === 'undefined' || typeof questions === 'undefined') return ef;
+  questions.forEach(function(q, i){ var raw = (answers[i]!=null) ? q.scale[answers[i]].value : 3; ef[i] = q.reverse ? (6-raw) : raw; });
+  return ef;
+}
+function pick(arr, seed) { return (arr && arr.length) ? arr[seed % arr.length] : ''; }
+
+// ── Detecção de padrões de liderança a partir das respostas ──
+function sinaisLider(ef) {
+  if (!ef.length) return { neg:[], pos:[] };
+  var neg = [], pos = [];
+  function n(k, s){ if (s>0) neg.push({k:k, s:s}); }
+  function p(k, s){ pos.push({k:k, s:s}); }
+  n('exaustao',        (ef[IDX.sustentavel]<=2?(3-ef[IDX.sustentavel]):0) + (ef[IDX.limites]<=3?(3-ef[IDX.limites]):0));
+  n('centralizacao',   Math.max(ef[IDX.gargalo]<=2?(3-ef[IDX.gargalo]):0, ef[IDX.processos]<=2?(3-ef[IDX.processos]):0));
+  n('controle',        ef[IDX.delega]<=2?(3-ef[IDX.delega]):0);
+  n('responsabilidade',ef[IDX.devolve]<=2?(3-ef[IDX.devolve]):0);
+  n('dependencia',     Math.max(ef[IDX.paraSemana]<=2?(3-ef[IDX.paraSemana]):0, ef[IDX.presenca]<=2?(3-ef[IDX.presenca]):0, ef[IDX.ausencia]<=2?(3-ef[IDX.ausencia]):0));
+  n('culpaDescansar',  ef[IDX.desfrute]<=2?(3-ef[IDX.desfrute]):0);
+  n('disponibilidade', (ef[IDX.limites]<=2 && ef[IDX.devolve]<=3)?(3-ef[IDX.limites]):0);
+  n('reativa',         Math.max(ef[IDX.intencao]<=2?(3-ef[IDX.intencao]):0, ef[IDX.criterio]<=2?(3-ef[IDX.criterio]):0, ef[IDX.decide]<=2?(3-ef[IDX.decide]):0));
+  n('autocobranca',    (ef[IDX.sustentavel]<=2 && ef[IDX.desfrute]<=2)?((3-ef[IDX.sustentavel])+(3-ef[IDX.desfrute])):0);
+  if (ef[IDX.decide]>=4 && ef[IDX.criterio]>=4)        p('madura',        ef[IDX.decide]+ef[IDX.criterio]);
+  if (ef[IDX.intencao]>=4 && ef[IDX.clareza]>=4)       p('estrategica',   ef[IDX.intencao]+ef[IDX.clareza]);
+  if (ef[IDX.limites]>=4 && ef[IDX.sustentavel]>=4)    p('consistencia',  ef[IDX.limites]+ef[IDX.sustentavel]);
+  if (ef[IDX.delega]>=4 && ef[IDX.processos]>=4)       p('confianca',     ef[IDX.delega]+ef[IDX.processos]);
+  if (ef[IDX.recusa]>=4 && ef[IDX.clareza]>=4)         p('prioridade',    ef[IDX.recusa]+ef[IDX.clareza]);
+  neg.sort(function(a,b){ return b.s-a.s; });
+  pos.sort(function(a,b){ return b.s-a.s; });
+  return { neg:neg, pos:pos };
+}
+
+// ── Leitura da Sustentação da Líder™ (banco emocional, 2 variações) ──
+var SUST_BANK = {
+  exaustao:["Você aprendeu a sustentar muita coisa sozinha — e por muito tempo isso foi a sua maior qualidade. O problema é que o negócio cresceu, e a conta dessa intensidade cresceu junto. Hoje boa parte do que você construiu ainda se apoia na sua energia pessoal, e energia não é um recurso infinito.","Há uma força real em tudo o que você segura. Mas as suas próprias respostas mostram que esse jeito de sustentar começou a cobrar um preço — no corpo, no sono ou na paciência. Crescer mais a partir daqui, do mesmo jeito, seria pagar ainda mais caro."],
+  centralizacao:["O que mantém o negócio de pé hoje, em grande parte, é você no centro de quase tudo. Isso traz uma sensação de controle e, ao mesmo tempo, transforma você no gargalo do próprio crescimento: o negócio só cresce até onde a sua presença alcança.","Você se tornou o ponto por onde tudo passa. É um lugar de poder e de cansaço ao mesmo tempo — nada anda sem você, e por isso nada cresce além de você."],
+  controle:["Você delega tarefas, mas ainda revisa cada detalhe antes de soltar — porque no fundo sente que, se não olhar, volta tudo para o seu colo. Esse controle invisível protege a qualidade, mas drena a energia que a sua liderança precisa para o que só você pode fazer.","Confiar o suficiente para soltar de verdade ainda é difícil, e é compreensível: foi o seu cuidado que trouxe o negócio até aqui. Só que segurar o controle de tudo, agora, é justamente o que trava o próximo nível."],
+  responsabilidade:["Existe em você uma tendência a recolher para si o que não era seu para carregar. As coisas chegam e, antes que perceba, já estão no seu colo. Você sustenta o que é seu e também o que deveria ser de outras pessoas.","Você assume mais do que lhe cabe — não por falta de critério, mas por um senso de responsabilidade que não desliga. O resultado é uma carga que cresce em silêncio."],
+  dependencia:["O crescimento que você construiu ainda repousa, sobretudo, sobre a sua presença constante. Isso significa que crescer mais, hoje, é principalmente carregar mais: a estrutura ainda não assumiu o peso que deveria tirar dos seus ombros.","Você é, neste momento, a viga que sustenta o negócio. É um sinal de competência e também de risco — enquanto a sustentação for você, descansar de verdade fica fora de alcance."],
+  culpaDescansar:["Você colhe resultados importantes, mas sem a tranquilidade de quem sente que pode parar. O desfrute fica sempre adiado para o próximo objetivo, como se descansar precisasse ser merecido depois de mais uma entrega.","Há uma dificuldade real em usufruir do que você já conquistou. A régua se move junto com você: cada meta atingida vira o novo mínimo, e o descanso nunca chega a ser permitido."],
+  disponibilidade:["A sua rotina ainda não tem limites que protejam a sua energia. Você está disponível para quase tudo e para quase todos — menos, muitas vezes, para o seu próprio fôlego. Liderança sem limite vira combustível que se queima rápido.","Sem fronteiras claras, a sua disponibilidade vira um recurso que todos acessam. Você sustenta o entorno e fica por último na própria lista."],
+  reativa:["O dia a dia ainda dita o seu rumo mais do que a sua própria escolha. Você passa muito tempo respondendo à urgência e pouco tempo decidindo a partir da estratégia. Não é falta de capacidade — é falta de espaço para liderar de fato.","A urgência tem decidido por você. Você apaga incêndios com competência, mas as decisões que de fato moveriam o negócio ficam sempre para quando sobrar tempo, e nunca sobra."],
+  autocobranca:["Você entrega muito e, ainda assim, raramente sente que foi suficiente. Há uma autocobrança que não cede nem diante dos resultados — e ela consome por dentro o que os números mostram por fora.","A sua própria régua é a mais dura de todas. Mesmo crescendo, a sensação de que poderia ter sido mais não dá trégua, e isso desgasta de um jeito que ninguém de fora enxerga."],
+  sustentada:["O que mais chama atenção na sua leitura não é só o resultado — é como você o sustenta. Você cresceu sem se perder no processo, e isso é mais raro do que parece: a estrutura já tira parte do peso dos seus ombros.","Você sustenta o crescimento com lucidez — o negócio anda e você ainda tem fôlego para decidir o próximo passo. Esse equilíbrio é o ativo que permite expandir sem se quebrar."]
+};
+
+// ── Tradução para a vida real (item de sustentação mais frágil) ──
+var TRADUCAO_VIDA = {
+  5:"Na prática, você provavelmente sente que não consegue se afastar por muito tempo sem que algo desande na sua ausência.",
+  6:"Na prática, mesmo quando delega, você continua conferindo cada detalhe — porque sente que, se não olhar, volta para você.",
+  7:"Na prática, você provavelmente termina os dias com pouca energia sobrando para si, porque a rotina cobra mais do que devolve.",
+  8:"Na prática, você assume responsabilidades que não eram suas e percebe tarde demais que já estão no seu colo.",
+  9:"Na prática, você sente que, sem você por perto, as coisas simplesmente não andam como deveriam.",
+  11:"Na prática, você não se permite parar de verdade, porque sabe que uma semana fora hoje faria o negócio parar junto.",
+  12:"Na prática, você vem crescendo, mas a um custo que aparece no corpo, no sono ou na sua paciência.",
+  14:"Na prática, você colhe resultados importantes, mas sem a tranquilidade de quem sente que pode, enfim, desfrutar.",
+  15:"Na prática, você sente que o crescimento ainda repousa sobre os seus ombros, e não sobre uma estrutura que o sustente."
+};
+
+// ── Custo + impacto futuro de cada padrão (camada consultiva/executiva) ──
+// Responde: qual o custo desse modo de sustentar e o que acontece se nada mudar.
+var CUSTO_FUTURO = {
+  exaustao:["O custo desse padrão é silencioso e cumulativo: ele aparece primeiro na sua energia e só depois nos números. Mantido como está, a mesma intensidade que sustenta o crescimento hoje é a que tende a comprometer a operação — e a líder — adiante.","Operacionalmente funciona; emocionalmente cobra caro. Se nada mudar, o crescimento continua possível, mas ao preço de uma fadiga que mais cedo ou mais tarde define o teto do negócio."],
+  centralizacao:["O custo aqui é estrutural: enquanto quase tudo passa por você, o negócio só cresce até onde a sua presença alcança. Se o padrão se mantiver, você segue sendo, ao mesmo tempo, o motor e o gargalo da própria expansão.","Cada decisão que volta para você consome a energia que deveria ir para o estratégico. Sem mudança, a operação não aprende a andar sozinha — e o próximo patamar exige exatamente o que ela ainda não tem."],
+  controle:["O custo é de tempo e de foco: o controle de cada detalhe drena a energia que a sua liderança precisa para o que só você pode fazer. Mantido assim, a sua agenda continua refém do operacional e o estratégico fica sempre para depois.","Revisar tudo protege a qualidade no curto prazo e trava a escala no longo. Se nada mudar, a delegação nunca amadurece — e o negócio permanece do tamanho da sua capacidade de conferir."],
+  responsabilidade:["O custo é uma carga que cresce em silêncio: você sustenta o que é seu e também o que deveria ser de outros. Se o padrão persistir, cada novo patamar adiciona peso ao seu colo em vez de distribuí-lo.","Assumir o que não lhe cabe parece resolver agora, mas adia o amadurecimento do time. Sem mudança, a expansão chega como mais responsabilidade sobre você — não como alívio."],
+  dependencia:["O custo é de liberdade: enquanto a sustentação for você, descansar de verdade fica fora de alcance. Mantido o padrão, crescer passa a significar carregar mais, e não construir algo que carregue você.","A operação depende da sua presença para acontecer. Se nada mudar, o negócio cresce amarrado ao seu limite pessoal — e o que deveria ser patrimônio vira fonte permanente de demanda."],
+  culpaDescansar:["O custo é existencial além de operacional: o resultado vem, mas o desfrute fica sempre adiado. Se a régua não ceder, você termina construindo um negócio maior e uma vida que não acompanha.","Cada meta vira o novo mínimo, e o descanso nunca é permitido. Sem mudança, o sucesso externo convive com uma sensação interna de que nada basta — e isso desgasta o que os números não mostram."],
+  disponibilidade:["O custo é a sua própria energia tratada como recurso ilimitado: sem limites, você fica acessível para tudo, menos para o seu fôlego. Mantido assim, a indisponibilidade para si mesma cobra o preço quando menos se pode pagar.","Liderança sem fronteira vira combustível que se queima rápido. Se nada mudar, a falta de limites deixa de ser generosidade e passa a ser o que esvazia a sua capacidade de decidir."],
+  reativa:["O custo é de clareza: a urgência decide por você, e as escolhas que de fato moveriam o negócio ficam para quando sobrar tempo — que nunca sobra. Mantido o padrão, o crescimento estaciona no operacional.","Apagar incêndios com competência mascara o problema real. Se nada mudar, a liderança segue reativa e o estratégico — onde está o próximo nível — continua adiado indefinidamente."],
+  autocobranca:["O custo é interno e invisível: nenhum resultado parece suficiente, e o desgaste se alimenta da própria régua. Mantida assim, a autocobrança transforma cada conquista em novo ponto de partida, sem trégua.","Entregar muito e ainda se cobrar mais corrói por dentro o que os números mostram por fora. Se nada mudar, a exaustão silenciosa chega antes do reconhecimento que você já merecia."],
+  sustentada:["O cuidado agora é de preservação: essa sustentação foi construída com tempo e é o seu ativo mais valioso. Protegida, ela vira plataforma de expansão; negligenciada na pressa de crescer, ela se desfaz no primeiro ciclo de pressão.","O risco, neste ponto, é subestimar o que já está pronto. Mantida e protegida, essa base permite ousar; o erro seria tratá-la como garantida e expandir rápido demais sobre ela."]
+};
+
+// ── Forças da própria líder (2 variações) ──
+var FORCA_DA_LIDER = {
+  madura:["Maturidade decisória: você decide com firmeza mesmo sob pressão, sem terceirizar a escolha","Você decide com rapidez e critério próprio — uma maturidade de liderança que poucas sustentam"],
+  estrategica:["Visão estratégica: você cresce em direção ao que escolheu, não ao que a urgência impõe","Clareza de intenção — você sabe aonde quer chegar, e isso organiza tudo ao redor"],
+  consistencia:["Consistência emocional: você protege a sua energia e isso sustenta a sua liderança no longo prazo","Você lidera com regulação — limites claros que preservam a sua lucidez para decidir"],
+  confianca:["Liderança que gera confiança: você delega de verdade e a operação responde","Você desenvolve autonomia ao seu redor — uma liderança que multiplica em vez de centralizar"],
+  prioridade:["Consciência de prioridade: você sabe dizer não ao que não pertence ao seu foco","Foco real — você protege a sua direção das oportunidades que dispersam"],
+  sustentaPressao:["Capacidade de sustentar pressão: você mantém o negócio de pé mesmo nos ciclos difíceis","Resiliência de liderança: você entrega mesmo quando o cenário não ajuda"]
+};
+
+// ── Riscos da própria líder (2 variações) ──
+var RISCO_DA_LIDER = {
+  exaustao:["Crescimento acompanhado de exaustão — o resultado sobe enquanto a sua energia desce","Desgaste emocional invisível: por fora os números crescem, por dentro a conta vai chegando"],
+  centralizacao:["Centralização crônica — quase tudo ainda passa por você, e isso vira o teto do negócio","Dependência da sua presença em cada decisão: a operação não aprende a andar sozinha"],
+  controle:["Dificuldade de soltar o controle — você delega a tarefa, mas não a responsabilidade","O controle de cada detalhe consome a energia que a sua liderança precisa para o estratégico"],
+  responsabilidade:["Acúmulo de responsabilidades que não eram suas — o seu colo vira o destino de tudo","Excesso de responsabilidade: você carrega o que deveria estar distribuído"],
+  dependencia:["Dependência crescente do negócio em relação a você — crescer assim significa carregar mais","Cada novo patamar pesa mais sobre os seus ombros, em vez de aliviá-los"],
+  culpaDescansar:["Dificuldade de usufruir dos resultados — o descanso fica sempre adiado para depois","Crescimento sem liberdade: você constrói, mas não se permite colher"],
+  disponibilidade:["Excesso de disponibilidade — sem limites, a sua energia vira recurso ilimitado para todos","Indisponibilidade para si mesma: você está acessível para tudo, menos para o seu próprio fôlego"],
+  reativa:["Perda de clareza decisória — a urgência decide por você mais do que a sua estratégia","Liderança reativa: você apaga incêndios e adia as decisões que de fato movem o negócio"],
+  autocobranca:["Autocobrança que não cede mesmo diante dos resultados — nada parece suficiente","Exaustão silenciosa alimentada pela própria régua: você entrega muito e ainda se cobra mais"]
+};
+
+// ── Índice de Sustentação da Líder™ ──
+// Faixas alinhadas à maturidade da sustentação (não a uma faixa numérica bruta):
+// 0–39 Baixo · 40–69 Em Consolidação · 70–84 Consistente · 85–100 Excelente
+var SET_ISL = [5,6,7,8,9,11,12,14,15];
+function nivelISL(valor) {
+  return valor < 40 ? 'Baixo' : (valor < 70 ? 'Em Consolidação' : (valor < 85 ? 'Consistente' : 'Excelente'));
+}
+function calcularISL(ef, sinais, contradicao, scores) {
+  if (!ef.length) return { valor:50, nivel:'Em Consolidação' };
+  var soma = 0; SET_ISL.forEach(function(i){ soma += ef[i]; });
+  var valor = Math.round(soma / (SET_ISL.length*5) * 100);
+  // Penalidades comportamentais (padrões que corroem a sustentação)
+  if (contradicao) valor -= 4;
+  if (sinais.neg.some(function(x){return x.k==='exaustao' && x.s>=2;})) valor -= 3;
+  if (sinais.neg.some(function(x){return x.k==='dependencia' && x.s>=2;})) valor -= 3;
+
+  // A sustentação é do CONJUNTO: dimensão crítica e desequilíbrio reduzem a maturidade percebida,
+  // ainda que a média dos itens esteja alta — o índice nunca deve parecer mais maduro que os dados.
+  if (scores) {
+    var vals = [scores.D, scores.E, scores.R];
+    var menor = Math.min.apply(null, vals);
+    var amplitude = Math.max.apply(null, vals) - menor;
+    // 1) Pilar comprometido (<40%): teto de maturidade — não há sustentação madura com uma base frágil
+    if (menor < 40) {
+      valor -= Math.round((40 - menor) * 0.4);   // quanto mais baixo o pilar, maior a redução
+      if (valor > 69) valor = 69;                 // com um pilar crítico, no máximo "Em Consolidação"
+    }
+    // 2) Desequilíbrio acentuado entre os pilares compromete a estabilidade do todo
+    if (amplitude >= 50) valor -= 6;
+    else if (amplitude >= 35) valor -= 3;
+    // 3) Excelência exige as três dimensões efetivamente altas — não apenas os itens de sustentação
+    if (valor >= 85 && menor < 70) valor = 84;    // sem os três pilares altos, no máximo "Consistente"
+  }
+  valor = Math.max(0, Math.min(100, valor));
+  return { valor:valor, nivel:nivelISL(valor) };
+}
+var INDICE_INTERPRET = {
+  'Baixo':[
+    "Na prática, a sustentação do seu crescimento ainda repousa quase inteiramente sobre você: o negócio anda enquanto você empurra e desacelera no instante em que você recua. Isso impõe um teto real à capacidade de crescer, porque a sua energia é finita. Para subir de nível, o movimento não é vender mais, e sim tirar do seu colo a primeira responsabilidade que não precisa ser sua.",
+    "Esse índice indica que as bases para sustentar o crescimento ainda não estão de pé — é a sua presença, e não a estrutura, que segura a operação. Enquanto for assim, cada avanço aumenta a carga sobre quem já carrega tudo. O próximo nível começa por transferir peso: um processo, uma decisão ou uma entrega que deixe de depender de você nas próximas semanas."],
+  'Em Consolidação':[
+    "Seu índice indica bases importantes, porém ainda frágeis para manter o crescimento com estabilidade. Em períodos de maior pressão, a tendência é que decisões, operação e resultado voltem a depender da sua presença. A sua capacidade de crescer existe, mas oscila com o seu fôlego. Para avançar, o foco é consolidar o que já funciona em dias bons para que resista também aos dias difíceis.",
+    "Na prática, parte do que você construiu já se sustenta sozinha e parte ainda retorna ao seu colo quando o ritmo aperta — uma sustentação intermitente. Isso permite crescer, mas não com previsibilidade. O salto para o próximo nível vem de transformar o que hoje é esforço pontual em estrutura estável: critérios de delegação, processos documentados e limites que protejam a sua energia."],
+  'Consistente':[
+    "Esse índice mostra que você sustenta o crescimento sem se consumir nele: a estrutura já assume boa parte do peso e a sua energia deixou de ser o único combustível. Isso amplia a sua capacidade de crescer com consistência, e não por picos. Para chegar ao próximo nível, o trabalho deixa de ser construir e passa a ser proteger essa sustentação enquanto a operação ganha escala.",
+    "Na prática, o negócio se mantém de pé mesmo quando você recua, e isso muda a sua capacidade de decidir o crescimento a partir do desejo, não da urgência. O que separa você do nível seguinte é refinamento: blindar a sustentação atual contra a pressão da expansão, para que crescer não reabra fragilidades já resolvidas."],
+  'Excelente':[
+    "Esse índice revela uma sustentação madura: direção, estrutura e energia caminham juntas e o crescimento já não depende da sua presença constante. A sua capacidade de crescer hoje é limitada muito mais pela ambição que você escolher do que pela estrutura. O próximo nível não é de reparo, e sim de decisão estratégica: até onde, com que posicionamento e a que ticket.",
+    "Na prática, a pergunta deixou de ser 'eu aguento sustentar isso?' e passou a ser 'até onde eu quero levar?'. A base comporta uma expansão ambiciosa, o que coloca a sua capacidade de crescimento num patamar raro. Para o próximo nível, o cuidado é não subestimar o quanto já pode ousar — e expandir com a mesma intenção que construiu a base."]
+};
+
+// ══════════════════════════════════════════════════════
+//  MOTOR PRINCIPAL — composição dinâmica da devolutiva
+// ══════════════════════════════════════════════════════
 function gerarResultadoPersonalizado(tipo, scores) {
-  var D = nivelLabel(scores.D);
-  var E = nivelLabel(scores.E);
-  var R = nivelLabel(scores.R);
-
-  // Ordenar dimensões
-  var dims = { D: scores.D, E: scores.E, R: scores.R };
+  var seed = seedDe(scores);
+  var dims = { D:scores.D, E:scores.E, R:scores.R };
   var sorted = Object.entries(dims).sort(function(a,b){ return a[1]-b[1]; });
-  var dimBaixa    = sorted[0][0];
-  var dimSegBaixa = sorted[1][0];
-  var dimForte    = sorted[2][0];
-  var dimMedia    = sorted[1][0];
+  var dimBaixa = sorted[0][0], dimMedia = sorted[1][0], dimForte = sorted[2][0];
+  var nBaixa = nivelLabel(dims[dimBaixa]), nMedia = nivelLabel(dims[dimMedia]), nForte = nivelLabel(dims[dimForte]);
 
-  var nBaixa  = nivelLabel(dims[dimBaixa]);
-  var nSB     = nivelLabel(dims[dimSegBaixa]);
-  var nForte  = nivelLabel(dims[dimForte]);
-  var nMedia  = nivelLabel(dims[dimMedia]);
+  var vForte = dims[dimForte], vMedia = dims[dimMedia], vBaixa = dims[dimBaixa];
+  var gap = vForte - vBaixa;
+  var equilibrio = gap <= 10;
+  var tier = gap >= 25 ? 'acentuado' : (gap >= 16 ? 'moderado' : 'leve');
+  var vetorKey = dimForte + '-' + dimBaixa;        // ex.: D-E
+  var vetor = VETORES[vetorKey] || null;
 
-  // Leitura personalizada (por tipo + dim mais fraca)
-  var chave   = tipo + '_' + dimBaixa;
-  var leitura = LEITURAS[chave] || LEITURAS_BASE[tipo];
+  // ── Leitura ABSOLUTA antes da comparativa ──
+  var topTie    = (vForte - vMedia) <= 3;   // duas mais altas no mesmo nível
+  var bottomTie = (vMedia - vBaixa) <= 3;   // duas mais baixas no mesmo nível
+  var allTie    = gap <= 3;                  // três no mesmo nível
+  var nenhumaAlto = vForte < 70;            // Regra 3: nenhuma dimensão consolidada
 
-  // Forças: 2 da dim forte + 1 da dim média
-  var forcas = [].concat(
-    (FORCAS_BANCO[dimForte + '_' + nForte] || []).slice(0,2),
-    (FORCAS_BANCO[dimMedia  + '_' + nMedia] || []).slice(0,1)
-  );
+  var ev = coletarEvidencias(dimForte, dimBaixa);
+  var contradicao = detectarContradicao(scores, dimForte, dimBaixa, ev.fraco);
 
-  // Atenção: 2 da dim mais fraca + 1 da segunda
-  var labelAtencao = tipo === 'rocha' ? 'Oportunidades de evolução' : 'Pontos de atenção';
-  var atencao = [].concat(
-    (ATENCAO_BANCO[dimBaixa    + '_' + nBaixa] || []).slice(0,2),
-    (ATENCAO_BANCO[dimSegBaixa + '_' + nSB]    || []).slice(0,1)
-  );
+  // ── Camada da líder: padrões + Índice de Sustentação ──
+  var ef = efScores();
+  var sinais = sinaisLider(ef);
+  var isl = calcularISL(ef, sinais, contradicao, scores);
 
-  // Riscos: da dim mais fraca
-  var riscos = (RISCOS_BANCO[dimBaixa + '_' + nBaixa] || [
-    'O que nao e endereçado hoje limita o proximo nivel de crescimento',
-    'Crescimento que depende do esforco da lider — e nao da estrutura do negocio'
-  ]).slice(0,3);
-
-  // Recomendações: 2 da dim mais fraca + 1 da segunda
-  var rec = [].concat(
-    (RECOMENDACAO_BANCO[dimBaixa    + '_' + nBaixa] || []).slice(0,2),
-    (RECOMENDACAO_BANCO[dimSegBaixa + '_' + nSB]    || []).slice(0,1)
-  );
-
-  // ── Frases personalizadas (Camada 2) ──
-  // Quando duas (ou três) dimensões estão muito próximas, deixamos de eleger
-  // uma única predominante e passamos a falar em combinação / equilíbrio.
-  var GAP = 7; // diferença, em pontos percentuais, que caracteriza "muito próximas"
-  var amplitude   = dims[dimForte] - dims[dimBaixa];
-  var topoProximo = (dims[dimForte]    - dims[dimMedia]) <= GAP;
-  var baseProxima = (dims[dimSegBaixa] - dims[dimBaixa]) <= GAP;
-  var equilibrado = (amplitude <= GAP) || (topoProximo && baseProxima);
-
-  var fraseForte, frasePrioridade;
-
-  if (equilibrado) {
-    fraseForte      = 'Suas dimensões caminham muito próximas — um perfil equilibrado entre Direção, Estrutura e Resultado. Sua força não está em um pilar isolado, e sim na combinação predominante entre eles.';
-    frasePrioridade = 'Como nenhuma dimensão se sobressai sozinha, sua prioridade é evoluir de forma integrada: sustentar os três pilares juntos, sem deixar nenhum para trás.';
-  } else if (topoProximo) {
-    fraseForte      = 'Suas dimensões mais desenvolvidas são ' + dimNome(dimForte) + ' e ' + dimNome(dimMedia) + ', em forças complementares — use essa combinação predominante como alavanca para o próximo movimento.';
-    frasePrioridade = 'Sua prioridade estratégica está em ' + dimNome(dimBaixa) + ': é ali que o crescimento vai ganhar consistência e sustentação.';
-  } else if (baseProxima) {
-    fraseForte      = 'Sua dimensão mais desenvolvida é ' + dimNome(dimForte) + ' — use isso como alavanca para o próximo movimento.';
-    frasePrioridade = 'Sua prioridade estratégica está na combinação entre ' + dimNome(dimBaixa) + ' e ' + dimNome(dimSegBaixa) + ': é nesse par que o crescimento vai ganhar consistência e sustentação.';
-  } else {
-    fraseForte      = 'Sua dimensão mais desenvolvida é ' + dimNome(dimForte) + ' — use isso como alavanca para o próximo movimento.';
-    frasePrioridade = 'Sua prioridade estratégica está em ' + dimNome(dimBaixa) + ': é ali que o crescimento vai ganhar consistência e sustentação.';
+  // Abertura da dimensão mais desenvolvida — gating por maturidade ABSOLUTA (Regra 1)
+  function aberturaForte(dim, v) {
+    var nome = dimNome(dim), mat = maturidade(v);
+    if (mat === 'alto')
+      return 'A sua dimensão mais sólida é ' + nome + ' (' + v + '%), já num patamar de maturidade consolidada. ' + FORCA_FRASE[dim].alta;
+    if (mat === 'moderado')
+      return 'Entre as três, ' + nome + ' (' + v + '%) é a relativamente mais desenvolvida — mas ainda em patamar moderado, não no nível de uma força consolidada. ' + FORCA_FRASE[dim].media;
+    return nome + ' (' + v + '%) é, hoje, a sua dimensão menos fragilizada — o que está longe de ser uma força: as três ainda operam em nível comprometido. ' + FORCA_FRASE[dim].baixa;
+  }
+  function aberturaGargalo(dim, v) {
+    return 'O ponto que mais limita a sustentação agora é ' + dimNome(dim) + ' (' + v + '%). ' + GARGALO_FRASE[dim][nivelLabel(v)];
   }
 
-  // CTA totalmente dinâmico
-  var cta = gerarCTA(tipo, dimForte, dimBaixa, nForte, nBaixa, scores);
+  // ── Camada 1+2: abertura (maturidade → comparação) + diagnóstico (vetor/tier) ──
+  var p1, p2;
+  if (equilibrio) {
+    var nivelEq = maturidade(vMedia) === 'alto' ? 'alta' : (maturidade(vMedia) === 'moderado' ? 'media' : 'baixa');
+    var baseEq = (seed % 2 === 0) ? EQUILIBRIO[nivelEq] : EQUILIBRIO_ALT[nivelEq];
+    // Em equilíbrio não-perfeito, nomear quem desponta à frente dá identidade à abertura
+    p1 = allTie ? baseEq : (baseEq + ' ' + ABERTURA_LIDER_LEVE[dimForte]);
+    if (allTie) {
+      p2 = 'Com as três no mesmo nível, o avanço não virá de corrigir um ponto fraco isolado, e sim de eleger um único vetor — Direção, Estrutura ou Resultado — e concentrar energia nele pelos próximos 90 dias.';
+    } else {
+      p2 = 'A distância entre elas é pequena, mas existe: o ganho vem de eleger ' + dimNome(dimForte) +
+           ' ou ' + dimNome(dimBaixa) + ' como vetor a puxar o conjunto pelos próximos 90 dias — e não de tratar a maior pontuação como se já fosse uma força pronta.';
+    }
+  } else {
+    var blocoForte = nenhumaAlto
+      ? 'Antes de comparar uma dimensão com a outra, um ponto precisa ficar claro: nenhuma das três alcança, hoje, maturidade consolidada (70% ou mais). ' + aberturaForte(dimForte, vForte)
+      : aberturaForte(dimForte, vForte);
+    var tieNote = '';
+    if (topTie)         tieNote = ' ' + dimNome(dimForte) + ' e ' + dimNome(dimMedia) + ' aparecem, aliás, no mesmo nível de maturidade.';
+    else if (bottomTie) tieNote = ' ' + dimNome(dimMedia) + ' e ' + dimNome(dimBaixa) + ' aparecem no mesmo nível, ambas pedindo atenção.';
+    p1 = blocoForte + tieNote + ' ' + aberturaGargalo(dimBaixa, vBaixa);
+    var tierClause = (seed % 2 === 0) ? TIERS[tier] : TIERS_ALT[tier];
+    p2 = (vetor ? vetor.nucleo : '') + ' ' + tierClause + pick(NUCLEO_FECHO, seed);
+  }
+
+  // ── Camada 3: evidências das respostas + contradição ──
+  var p3 = '';
+  if (ev.fraco) {
+    p3 = 'O que as suas respostas revelam com mais força é que ' + ev.fraco + '.';
+    if (ev.forte) p3 += ' Ao mesmo tempo, elas mostram que ' + ev.forte + '.';
+  } else if (ev.forte) {
+    p3 = 'As suas respostas confirmam um ponto a seu favor: ' + ev.forte + '.';
+  }
+  if (contradicao) p3 += (p3 ? ' ' : '') + 'Há, porém, um ponto que merece atenção: ' + contradicao + '.';
+
+  // ── NOVA SEÇÃO: Leitura da Sustentação da Líder™ (padrão → custo → impacto futuro) ──
+  var narrKey, sustText, traducao = '', custoFuturo = '';
+  if (sinais.neg.length) {
+    narrKey = sinais.neg[0].k;
+    sustText = pick(SUST_BANK[narrKey] || SUST_BANK.sustentada, seed);
+    var lowIdx = -1, lowV = 99;
+    SET_ISL.forEach(function(i){ if (TRADUCAO_VIDA[i] !== undefined && ef[i] < lowV) { lowV = ef[i]; lowIdx = i; } });
+    if (lowIdx >= 0 && lowV <= 3) traducao = ' ' + TRADUCAO_VIDA[lowIdx];
+    custoFuturo = ' ' + pick(CUSTO_FUTURO[narrKey] || CUSTO_FUTURO.sustentada, seed + 2);
+  } else {
+    sustText = pick(SUST_BANK.sustentada, seed);
+    traducao = ' E isso te dá algo raro: a chance de escolher o próximo passo a partir do desejo, e não da necessidade.';
+    custoFuturo = ' ' + pick(CUSTO_FUTURO.sustentada, seed + 2);
+  }
+  var pSustHeader = 'Leitura da Sustentação da Líder™';
+  var pSust = sustText + traducao + custoFuturo;
+
+  // ── NOVA SEÇÃO: Índice de Sustentação da Líder™ ──
+  var pIndice = 'Índice de Sustentação da Líder™ — ' + isl.nivel + ' (' + isl.valor + '/100). ' + pick(INDICE_INTERPRET[isl.nivel], seed + 1);
+
+  // ── Camada 5: conclusão com percentuais ──
+  var prioridadeNome = equilibrio ? null : (vetor ? vetor.prioridade : dimNome(dimBaixa));
+  var sinteseConcl = equilibrio
+    ? 'O próximo salto não virá de mais esforço, e sim de concentrar energia em um único vetor pelos próximos 90 dias.'
+    : 'O ponto que mais pede atenção é ' + prioridadeNome + ' — e é por ele que o próximo ciclo precisa começar.';
+  var p4 = 'Hoje sua Direção está em ' + scores.D + '%, sua Estrutura em ' + scores.E + '% e seu Resultado em ' + scores.R + '%. ' + sinteseConcl;
+
+  // ── NOVA SEÇÃO: Resumo Executivo DER™ (leitura rápida do diagnóstico) ──
+  var resMais, resGargalo, resImpacto, resPrioridade;
+  if (equilibrio) {
+    resMais = allTie
+      ? 'as três praticamente no mesmo nível (~' + vMedia + '%), nenhuma consolidada isoladamente'
+      : dimNome(dimForte) + ' (' + vForte + '%), com leve vantagem' + (maturidade(vForte) === 'alto' ? ' e já consolidada' : ', ainda em consolidação');
+    resGargalo = allTie ? 'nenhum isolado — a elevação precisa ser do conjunto' : dimNome(dimBaixa) + ' (' + vBaixa + '%)';
+    resImpacto = nenhumaAlto
+      ? 'o negócio se move, mas nenhuma dimensão sustenta sozinha o próximo nível, e o crescimento ainda depende do seu esforço'
+      : 'o negócio anda com consistência, porém sem uma alavanca eleita que puxe o conjunto adiante';
+    resPrioridade = 'eleger um único vetor de crescimento e proteger a agenda para ele pelos próximos 90 dias';
+  } else {
+    resMais = maturidade(vForte) === 'alto'
+      ? dimNome(dimForte) + ' (' + vForte + '%), em maturidade consolidada'
+      : (maturidade(vForte) === 'moderado'
+          ? dimNome(dimForte) + ' (' + vForte + '%), relativamente mais desenvolvida, ainda não consolidada'
+          : dimNome(dimForte) + ' (' + vForte + '%), apenas a menos fragilizada');
+    resGargalo = dimNome(dimBaixa) + ' (' + vBaixa + '%)';
+    resImpacto = vetor ? vetor.risco : 'o desequilíbrio entre as dimensões limita a sustentação do crescimento';
+    resPrioridade = 'fortalecer ' + (vetor ? vetor.prioridade : dimNome(dimBaixa)) +
+      (vetor ? ' — ' + vetor.recos[0].charAt(0).toLowerCase() + vetor.recos[0].slice(1) : ', endereçando o gargalo antes de acelerar');
+  }
+  var pResumoHeader = 'Resumo Executivo DER™';
+  var pResumo = 'Dimensão mais desenvolvida: ' + resMais + '. Principal gargalo: ' + resGargalo +
+    '. Impacto atual: ' + resImpacto + '. Prioridade dos próximos 90 dias: ' + resPrioridade + '.';
+
+  var leitura = [p1, p2, p3, pResumoHeader, pResumo, pSustHeader, pSust, pIndice, p4].filter(Boolean).join('\n\n');
+
+  // ── Frase de força (gold) — gating por maturidade absoluta + reconhecimento de empate ──
+  var fraseForte;
+  if (equilibrio) {
+    fraseForte = nenhumaAlto
+      ? 'Com as três dimensões no mesmo nível e nenhuma ainda consolidada, o próximo passo é construir base — eleja um vetor e comece por ele.'
+      : 'Suas três dimensões caminham no mesmo nível de maturidade — eleja um vetor e faça dele a alavanca do próximo movimento.';
+  } else if (topTie) {
+    fraseForte = dimNome(dimForte) + ' e ' + dimNome(dimMedia) + ' aparecem no mesmo nível de maturidade — são, juntas, as suas dimensões mais desenvolvidas neste momento.';
+  } else if (maturidade(vForte) === 'alto') {
+    fraseForte = dimNome(dimForte) + ' é a sua dimensão mais sólida (' + vForte + '%) e pode servir de alavanca para fortalecer as demais.';
+  } else {
+    fraseForte = dimNome(dimForte) + ' é a sua dimensão relativamente mais desenvolvida (' + vForte + '%) — mas ainda não uma força consolidada. O foco agora é construir, antes de alavancar.';
+  }
+
+  // ── Frase de prioridade (intro da recomendação) ──
+  var frasePrioridade = equilibrio
+    ? 'Sua prioridade agora é eleger um vetor de crescimento — Direção, Estrutura ou Resultado — e concentrar energia nele pelos próximos 90 dias.'
+    : 'Sua prioridade estratégica está em ' + prioridadeNome + ': é o ponto que mais devolve sustentação ao conjunto quando recebe atenção.';
+
+  // ── Blocos dinâmicos ──
+  // Forças: 1 força DA LÍDER (comportamental, só quando há sinal real nas respostas) + 2 do negócio
+  var forcas = [];
+  if (sinais.pos.length) forcas.push(pick(FORCA_DA_LIDER[sinais.pos[0].k], seed));
+  forcas = forcas.concat(
+    rotate(FORCAS_BANCO[dimForte+'_'+nForte], seed, sinais.pos.length ? 1 : 2),
+    rotate(FORCAS_BANCO[dimMedia+'_'+nMedia], seed+1, 1)
+  );
+  // Remove duplicatas e mantém ~3 itens
+  forcas = forcas.filter(function(x,i){ return x && forcas.indexOf(x) === i; }).slice(0, 3);
+
+  var atencao = [].concat(rotate(ATENCAO_BANCO[dimBaixa+'_'+nBaixa], seed, 2), rotate(ATENCAO_BANCO[dimMedia+'_'+nMedia], seed+2, 1));
+  atencao = atencao.filter(function(x,i){ return x && atencao.indexOf(x) === i; }).slice(0, 3);
+
+  // Riscos: 1 risco DA LÍDER + risco predominante do vetor + reforço do banco
+  var riscoLider = sinais.neg.length
+    ? pick(RISCO_DA_LIDER[sinais.neg[0].k], seed)
+    : 'Risco de subestimar o quanto você já sustenta — e adiar a expansão que já é possível';
+  var riscos = [riscoLider];
+  if (!equilibrio && vetor) riscos.push(sentenceCase(vetor.risco));
+  var nBanco = equilibrio ? 1 : (tier === 'acentuado' ? 1 : 0);
+  riscos = riscos.concat(rotate(RISCOS_BANCO[dimBaixa+'_'+nBaixa], seed, nBanco));
+  riscos = riscos.filter(function(x,i){ return x && riscos.indexOf(x) === i; }).slice(0, 3);
+  if (!riscos.length) riscos = ['O que não é endereçado hoje limita o próximo nível de crescimento'];
+
+  // Recomendações: vetor (personalizadas) + sustentação quando o ISL pede
+  var recBase = equilibrio
+    ? ['Eleja um único vetor de crescimento e proteja a agenda para ele','Defina um indicador simples para medir o avanço desse vetor em 90 dias','Evite abrir novas frentes antes de mover a que você escolheu']
+    : (vetor ? vetor.recos.slice() : []);
+  var rec = rotate(recBase, seed, 3);
+  if (rec.length < 3) rec = recBase.slice(0, 3);
+  if ((isl.nivel === 'Baixo' || isl.nivel === 'Em Consolidação') && sinais.neg.length) {
+    rec = ['Antes de crescer mais, recupere margem: escolha uma responsabilidade que possa sair do seu colo nas próximas duas semanas'].concat(rec).slice(0, 4);
+  }
+
+  // CTA — desejo (título evocativo) + corpo do vetor + ponte da consultoria
+  var cta = gerarCTA(tipo, dimForte, dimBaixa, scores);
+  cta.title = pick(CTA_TITULOS[tipo] || CTA_TITULOS.areia, seed + (equilibrio ? 0 : 1));
 
   return {
-    tipo:       tipo,
-    titleHTML:  { vidro: 'Estrutura<br>de <em>Vidro</em>', areia: 'Estrutura<br>de <em>Areia</em>', rocha: 'Estrutura<br><em>Rocha</em>' }[tipo],
-    tipoLabel:  { vidro: 'Estrutura de Vidro', areia: 'Estrutura de Areia', rocha: 'Estrutura Rocha' }[tipo],
-    subtitle:   SUBTITULOS[tipo],
-    leitura:    leitura,
+    tipo: tipo,
+    titleHTML: { vidro:'Estrutura<br>de <em>Vidro</em>', areia:'Estrutura<br>de <em>Areia</em>', rocha:'Estrutura<br><em>Rocha</em>' }[tipo],
+    tipoLabel: { vidro:'Estrutura de Vidro', areia:'Estrutura de Areia', rocha:'Estrutura Rocha' }[tipo],
+    subtitle: SUBTITULOS[tipo],
+    leitura: leitura,
     fraseForte: fraseForte,
     frasePrioridade: frasePrioridade,
-    labelAtencao: labelAtencao,
-    forcas:     forcas,
-    atencao:    atencao,
-    riscos:     riscos,
+    labelAtencao: tipo === 'rocha' ? 'Oportunidades de evolução' : 'Pontos de atenção',
+    forcas: forcas,
+    atencao: atencao,
+    riscos: riscos,
     recomendacao: rec,
-    ctaTitle:   cta.title,
-    ctaBody:    cta.body,
+    ctaTitle: cta.title,
+    ctaBody: cta.body,
     ctaConexao: cta.conexao,
-    dimBaixa:   dimBaixa,
-    dimForte:   dimForte
+    dimForte: dimForte,
+    dimBaixa: dimBaixa,
+    vetor: equilibrio ? 'equilibrio' : vetorKey,
+    intensidade: equilibrio ? 'equilibrio' : tier,
+    islValor: isl.valor,
+    islNivel: isl.nivel
   };
 }
 
@@ -1559,20 +1883,6 @@ function baixarPDF() {
       if (y + (minEspaco || 10) > 278) { novaPagina(); }
     }
 
-    // Texto com quebra de linha automatica
-    function textBlock(texto, x, fontSize, cor, fontStyle, maxW) {
-      doc.setFontSize(fontSize);
-      doc.setFont('helvetica', fontStyle || 'normal');
-      doc.setTextColor(cor[0], cor[1], cor[2]);
-      var linhas = doc.splitTextToSize(san(texto), maxW || CW);
-      linhas.forEach(function(ln) {
-        checkY(fontSize * 0.5);
-        doc.text(ln, x, y);
-        y += fontSize * 0.42;
-      });
-      return linhas.length;
-    }
-
     // ── Pagina 1 — fundo preto
     doc.setFillColor(13, 10, 11);
     doc.rect(0, 0, 210, 297, 'F');
@@ -1755,7 +2065,7 @@ function baixarPDF() {
       doc.setFontSize(7.5);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(COR[0], COR[1], COR[2]);
-      doc.text(san('Ana Rosas Santos  .  Luana Souza  .  Metodo DER(TM)'), W / 2, 289, { align: 'center' });
+      doc.text(san('Ana Rosa dos Santos e Luana Souza  .  Metodo DER(TM)'), W / 2, 289, { align: 'center' });
       doc.setTextColor(ESCURO[0], ESCURO[1], ESCURO[2]);
       doc.text(san('Eu estruturo o que o crescimento expoe.'), W / 2, 293.5, { align: 'center' });
       if (totalPages > 1) {
